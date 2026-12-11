@@ -60,13 +60,86 @@ document.addEventListener('keydown',e=>{
   if(b && e.key==='Escape'){closeNavigation();b.focus();}
 });
 
-const selector = document.querySelector('.theme-control select');
-selector.value = appearance;
-selector.addEventListener('change', () => {
-  appearance = selector.value;
-  try { localStorage.setItem(themeKey, appearance); } catch {}
-  applyTheme();
-});
+const themeToggle = document.querySelector('.theme-toggle');
+let themeTimer = 0;
+function syncThemeToggle() {
+  if (!themeToggle) return;
+  const dark = document.documentElement.dataset.theme === 'dark';
+  themeToggle.setAttribute('aria-pressed', String(dark));
+  const label = dark ? themeToggle.dataset.labelLight : themeToggle.dataset.labelDark;
+  if (label) {
+    themeToggle.setAttribute('aria-label', label);
+    themeToggle.title = label;
+  }
+}
+if (themeToggle) {
+  syncThemeToggle();
+  themeToggle.addEventListener('click', () => {
+    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    appearance = next;
+    try { localStorage.setItem(themeKey, appearance); } catch {}
+    if (!reducedMotion.matches) {
+      headerBox.classList.add('theme-switching');
+      clearTimeout(themeTimer);
+      themeTimer = setTimeout(() => headerBox.classList.remove('theme-switching'), 430);
+    }
+    applyTheme();
+    syncThemeToggle();
+  });
+  systemTheme.addEventListener('change', syncThemeToggle);
+}
+
+const skyHeader = document.querySelector('.sky-header');
+const starLayers = skyHeader ? Array.from(skyHeader.querySelectorAll('.star-layer')) : [];
+if (skyHeader && starLayers.length) {
+  let targetX = 0, targetY = 0, curX = 0, curY = 0, starFrame = 0;
+  function animateStars() {
+    starFrame = 0;
+    if (reducedMotion.matches) {
+      curX = targetX = 0;
+      curY = targetY = 0;
+      for (const layer of starLayers) layer.style.transform = '';
+      return;
+    }
+    curX += (targetX - curX) * 0.09;
+    curY += (targetY - curY) * 0.09;
+    const settled = Math.abs(targetX - curX) < 0.02 && Math.abs(targetY - curY) < 0.02;
+    if (settled) {
+      curX = targetX;
+      curY = targetY;
+    }
+    for (const layer of starLayers) {
+      const depth = parseFloat(layer.dataset.depth) || 1;
+      layer.style.transform = `translate3d(${(curX * depth).toFixed(2)}px,${(curY * depth).toFixed(2)}px,0)`;
+    }
+    if (!settled) starFrame = requestAnimationFrame(animateStars);
+  }
+  function scheduleStars() {
+    if (!starFrame) starFrame = requestAnimationFrame(animateStars);
+  }
+  skyHeader.addEventListener('pointermove', event => {
+    if (event.pointerType === 'touch' || reducedMotion.matches) return;
+    if (headerBox.dataset.theme !== 'dark') return;
+    const rect = skyHeader.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const nx = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
+    const ny = ((event.clientY - rect.top) / rect.height - 0.5) * 2;
+    targetX = -Math.max(-1, Math.min(1, nx)) * 10;
+    targetY = -Math.max(-1, Math.min(1, ny)) * 6;
+    scheduleStars();
+  }, {passive: true});
+  skyHeader.addEventListener('pointerleave', () => {
+    targetX = 0;
+    targetY = 0;
+    scheduleStars();
+  });
+  reducedMotion.addEventListener('change', () => {
+    if (reducedMotion.matches) {
+      targetX = targetY = 0;
+      scheduleStars();
+    }
+  });
+}
 
 const dialog = document.querySelector('.index-dialog');
 for (const button of document.querySelectorAll('[data-browse]')) {

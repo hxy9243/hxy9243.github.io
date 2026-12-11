@@ -5,6 +5,8 @@ navigation: Navigation
 system: Use system setting
 light: Light
 dark: Dark
+switch_to_light: Switch to light theme
+switch_to_dark: Switch to dark theme
 browse: Browse posts
 close: Close
 search: Search posts
