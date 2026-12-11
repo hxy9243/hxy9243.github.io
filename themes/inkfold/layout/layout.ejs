@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="<%= config.language || 'en' %>">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <% const label = page.title || page.category || page.tag || (is_archive() ? [__('archives'),page.year,page.month].filter(Boolean).join(' / ') : ''); %>
+  <title><%= [label, config.title].filter(Boolean).join(' · ') %></title>
+  <link rel="canonical" href="<%= full_url_for(page.path.replace(/index\.html$/,'')) %>">
+  <%- open_graph() %>
+  <% if (theme.favicon) { %><link rel="icon" href="<%= url_for(theme.favicon) %>"><% } %>
+  <script><%- partial('partials/appearance') %></script>
+  <%- css('inkfold/theme') %>
+  <script src="<%= url_for('inkfold/blog.js') %>" defer></script>
+  <% if (theme.analytics_id && /^G-[A-Z0-9]+$/.test(theme.analytics_id)) { %>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=<%= theme.analytics_id %>"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','<%= theme.analytics_id %>');</script>
+  <% } %>
+</head>
+<body><div class="wrap <%= /^zh/i.test(config.language) ? 'zh' : 'en' %>">
+  <%- partial('partials/header') %>
+  <% const browse = partial('partials/sidebar'); %>
+  <div class="feed-layout">
+    <main><button type="button" class="index-trigger" data-browse><%= __('browse') %></button><%- body %></main>
+    <aside class="margin-index" aria-label="<%= __('browse') %>"><%- browse %></aside>
+  </div>
+  <dialog class="index-dialog" aria-labelledby="browse-title">
+    <header><h2 id="browse-title"><%= __('browse') %></h2><button type="button" class="close-index" aria-label="<%= __('close') %>">×</button></header>
+    <%- browse %>
+  </dialog>
+  <dialog class="image-viewer" aria-label="<%= __('view_image') %>">
+    <button type="button" aria-label="<%= __('close') %>">×</button>
+    <figure><img alt=""><figcaption></figcaption></figure>
+  </dialog>
+  <footer class="foot"><span><%= config.author %></span><span><a href="<%= url_for(config.archive_dir+'/') %>"><%= __('archives') %></a>
+    <% if (theme.social_url) { %><a href="<%= theme.social_url %>"><%= theme.social_label %></a><% } %></span></footer>
+</div></body></html>

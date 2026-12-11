@@ -1,0 +1,122 @@
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const headerBox = document.documentElement;
+let sizes, frame = 0;
+function measureHeader() {
+  const header = document.querySelector('.wrap:not([hidden]) .sky-header');
+  if (!header) return;
+  const title = header.querySelector('.brand'), sub = header.querySelector('.tagline');
+  const style = getComputedStyle(header);
+  const mobile = innerWidth <= 1050;
+  sizes = {
+    distance: parseFloat(style.getPropertyValue('--hero-h')) - parseFloat(style.getPropertyValue('--bar-h')),
+    titleScale: (mobile ? 19 : 24) / parseFloat(getComputedStyle(title).fontSize),
+    subScale: (mobile ? 13 : 16) / parseFloat(getComputedStyle(sub).fontSize),
+    titleWidth: title.offsetWidth, subWidth: sub.offsetWidth, mobile
+  };
+  if (mobile) {
+    const maxTextWidth = innerWidth - 2*58 - 9;
+    const totalWidth = sizes.titleWidth*sizes.titleScale + sizes.subWidth*sizes.subScale;
+    const fit = Math.min(1, maxTextWidth/totalWidth);
+    sizes.titleScale *= fit;
+    sizes.subScale *= fit;
+  }
+  updateHeader();
+}
+function updateHeader() {
+  frame = 0;
+
+  if (!sizes) return;
+  const d = Math.min(sizes.distance, Math.max(0, window.scrollY));
+  const f = d / sizes.distance;
+  headerBox.toggleAttribute('data-floating', f >= .995);
+  const v = reducedMotion.matches ? Number(f >= .65) : f*f*(3-2*f);
+  const gap = sizes.mobile ? 9 : 15;
+  const set = (name, value) => headerBox.style.setProperty(name, value);
+  set('--travel', d+'px');
+  set('--stars', Math.max(0, 1 - v*1.4));
+  set('--tx', -v*(sizes.subWidth*sizes.subScale+gap)/2+'px');
+  set('--sx', v*(sizes.titleWidth*sizes.titleScale+gap)/2+'px');
+  set('--ty', -14*(1-v)+'px');
+  set('--sy', (sizes.mobile?32:43)*(1-v)+'px');
+  set('--ts', 1+(sizes.titleScale-1)*v);
+  set('--ss', 1+(sizes.subScale-1)*v);
+  updateIndex();
+}
+window.addEventListener('scroll',()=>{if(!frame)frame=requestAnimationFrame(updateHeader)},{passive:true});
+window.addEventListener('resize',measureHeader);
+reducedMotion.addEventListener('change',measureHeader);
+document.fonts.ready.then(measureHeader);
+function closeNavigation() {
+  for (const b of document.querySelectorAll('.nav-button')) b.setAttribute('aria-expanded','false');
+}
+document.addEventListener('click',e=>{
+
+  const b=e.target.closest('.nav-button');
+  if(b){const open=b.getAttribute('aria-expanded')==='false';closeNavigation();b.setAttribute('aria-expanded',String(open));}
+  else if(!e.target.closest('.sky-header nav') || e.target.closest('a'))closeNavigation();
+});
+document.addEventListener('keydown',e=>{
+  const b=document.querySelector('.nav-button[aria-expanded="true"]');
+  if(b && e.key==='Escape'){closeNavigation();b.focus();}
+});
+
+const selector = document.querySelector('.theme-control select');
+selector.value = appearance;
+selector.addEventListener('change', () => {
+  appearance = selector.value;
+  try { localStorage.setItem(themeKey, appearance); } catch {}
+  applyTheme();
+});
+
+const dialog = document.querySelector('.index-dialog');
+for (const button of document.querySelectorAll('[data-browse]')) {
+  button.addEventListener('click', () => { closeNavigation(); dialog.showModal(); });
+}
+dialog.addEventListener('click', event => {
+  if (event.target === dialog || event.target.closest('.close-index,a[href]')) dialog.close();
+});
+
+const articles = Array.from(document.querySelectorAll('article[id]'));
+const indices = document.querySelectorAll('.index-list');
+let activeId;
+function updateIndex() {
+  const limit = document.querySelector('.sky-header').getBoundingClientRect().bottom + 18;
+  let active = articles[0];
+  for (const article of articles) {
+    if (article.getBoundingClientRect().top > limit) break;
+    active = article;
+  }
+  if (!active || active.id === activeId) return;
+  activeId = active.id;
+  for (const list of indices) {
+    for (const link of list.querySelectorAll('a')) {
+      if (link.hash === '#' + activeId) link.setAttribute('aria-current','location');
+      else link.removeAttribute('aria-current');
+    }
+  }
+}
+updateIndex();
+
+measureHeader();
+
+const viewer = document.querySelector('.image-viewer');
+for (const img of document.querySelectorAll('.post-body img')) {
+  if (img.closest('a,button')) continue;
+  const link = document.createElement('a');
+  link.href = img.currentSrc || img.src;
+  link.setAttribute('aria-label', img.alt || viewer.getAttribute('aria-label'));
+  img.before(link);
+  link.append(img);
+  link.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const enlarged = viewer.querySelector('img');
+    enlarged.src = img.currentSrc || img.src;
+    enlarged.alt = img.alt;
+    viewer.querySelector('figcaption').textContent = img.alt;
+    viewer.showModal();
+  });
+}
+viewer.addEventListener('click', event => {
+  if (event.target === viewer || event.target.closest('button')) viewer.close();
+});

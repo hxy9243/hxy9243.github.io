@@ -1,0 +1,7 @@
+<section class="feed-post">
+  <h1 class="post-title"><%= page.category || page.tag || [__('archives'),page.year,page.month].filter(Boolean).join(' / ') %></h1>
+  <ul class="archive-list"><% page.posts.forEach(post => { %>
+    <li><time datetime="<%= date_xml(post.date) %>"><%= date(post.date,'YYYY-MM-DD') %></time><a href="<%= url_for(post.path) %>"><%= post.title %></a></li>
+  <% }); %></ul>
+</section>
+<%- partial('partials/pages') %>

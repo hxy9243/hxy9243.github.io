@@ -1,0 +1,17 @@
+<article class="feed-post" id="<%= entryId %>">
+  <div class="meta">
+    <span class="cat"><% post.categories.forEach((category, i) => { %><%= i ? ' · ' : '' %><a href="<%= url_for(category.path) %>"><%= category.name %></a><% }); %></span>
+    <time datetime="<%= date_xml(post.date) %>"><%= date(post.date,'ll') %></time>
+  </div>
+  <% if (listing) { %><h2 class="post-title"><a href="<%= url_for(post.path) %>"><%= post.title %></a></h2>
+  <% } else { %><h1 class="post-title"><%= post.title %></h1><% } %>
+  <div class="excerpt post-body"><%- listing && post.excerpt ? post.excerpt : post.content %></div>
+  <% if (listing && post.excerpt) { %><a class="read" href="<%= url_for(post.path) %>#more"><%= __('read_more') %></a><% } %>
+  <% if (!listing) { %>
+    <div class="post-tags"><% post.tags.forEach(tag => { %><a href="<%= url_for(tag.path) %>"><%= tag.name %></a><% }); %></div>
+    <nav class="post-links">
+      <% if (post.prev) { %><a rel="prev" href="<%= url_for(post.prev.path) %>"><%= __('newer') %> · <%= post.prev.title %></a><% } %>
+      <% if (post.next) { %><a rel="next" href="<%= url_for(post.next.path) %>"><%= __('older') %> · <%= post.next.title %></a><% } %>
+    </nav>
+  <% } %>
+</article>

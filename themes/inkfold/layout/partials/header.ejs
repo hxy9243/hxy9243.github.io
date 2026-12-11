@@ -1,0 +1,21 @@
+<div class="sky-space">
+<header class="sky-header">
+<svg aria-hidden="true" class="stars wide" viewBox="0 0 1440 264" preserveAspectRatio="xMidYMid slice"><polyline points="102,144 162,117 211,125 250,94 297,87" fill="none" stroke="currentColor" opacity=".43" stroke-width=".8"/><circle cx="102" cy="144" r="1.2" fill="currentColor"/><circle cx="162" cy="117" r="1.8" fill="currentColor"/><circle cx="211" cy="125" r="1.2" fill="currentColor"/><circle cx="250" cy="94" r="1.2" fill="currentColor"/><circle cx="297" cy="87" r="1.2" fill="currentColor"/><polyline points="1080,160 1124,145 1172,150 1211,126" fill="none" stroke="currentColor" opacity=".43" stroke-width=".8"/><circle cx="1080" cy="160" r="1.2" fill="currentColor"/><circle cx="1124" cy="145" r="1.8" fill="currentColor"/><circle cx="1172" cy="150" r="1.2" fill="currentColor"/><circle cx="1211" cy="126" r="1.2" fill="currentColor"/><circle cx="50" cy="79" r=".9" fill="currentColor" opacity=".6"/><circle cx="176" cy="188" r=".9" fill="currentColor" opacity=".6"/><circle cx="363" cy="151" r=".9" fill="currentColor" opacity=".6"/><circle cx="433" cy="72" r=".9" fill="currentColor" opacity=".6"/><circle cx="679" cy="39" r=".9" fill="currentColor" opacity=".6"/><circle cx="858" cy="211" r=".9" fill="currentColor" opacity=".6"/><circle cx="990" cy="82" r=".9" fill="currentColor" opacity=".6"/><circle cx="1175" cy="65" r=".9" fill="currentColor" opacity=".6"/><circle cx="1288" cy="189" r=".9" fill="currentColor" opacity=".6"/><circle cx="1352" cy="99" r=".9" fill="currentColor" opacity=".6"/></svg><svg aria-hidden="true" class="stars small" viewBox="0 0 390 208" preserveAspectRatio="xMidYMid slice"><polyline points="5,93 34,75 59,79 82,58" fill="none" stroke="currentColor" opacity=".43" stroke-width=".8"/><circle cx="5" cy="93" r="1.2" fill="currentColor"/><circle cx="34" cy="75" r="1.8" fill="currentColor"/><circle cx="59" cy="79" r="1.2" fill="currentColor"/><circle cx="82" cy="58" r="1.2" fill="currentColor"/><polyline points="317,153 346,144 374,154" fill="none" stroke="currentColor" opacity=".43" stroke-width=".8"/><circle cx="317" cy="153" r="1.2" fill="currentColor"/><circle cx="346" cy="144" r="1.8" fill="currentColor"/><circle cx="374" cy="154" r="1.2" fill="currentColor"/><circle cx="47" cy="142" r=".9" fill="currentColor" opacity=".6"/><circle cx="117" cy="42" r=".9" fill="currentColor" opacity=".6"/><circle cx="277" cy="57" r=".9" fill="currentColor" opacity=".6"/><circle cx="347" cy="87" r=".9" fill="currentColor" opacity=".6"/></svg>
+<div class="head-inner">
+  <div class="mast">
+    <a class="brand" href="<%= url_for('/') %>"><%= config.title %></a>
+    <i class="tagline"><%= config.subtitle %></i>
+  </div>
+  <button type="button" class="nav-button" aria-expanded="false" aria-controls="site-nav" aria-label="<%= __('navigation') %>">☰</button>
+  <nav id="site-nav" aria-label="<%= __('navigation') %>">
+    <a href="<%= url_for('/') %>"><%= __('writing') %></a>
+    <% if (theme.about) { %><a href="<%= url_for(theme.about) %>"><%= __('about') %></a><% } %>
+    <% if (theme.edition_url) { %><a href="<%= theme.edition_url %>"><%= theme.edition_label %></a><% } %>
+    <label class="theme-control"><svg aria-hidden="true" class="system-icon" viewbox="0 0 24 24"><circle cx="12" cy="12" fill="none" r="8.4" stroke="currentColor" stroke-width="1.6"></circle><path d="M12 3.6a8.4 8.4 0 0 1 0 16.8Z" fill="currentColor"></path></svg><svg aria-hidden="true" class="sun-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.6" viewbox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4m11.2-11.2L19 5"></path></svg><svg aria-hidden="true" class="moon-icon" viewbox="0 0 24 24"><path d="M19.6 14.6A8.3 8.3 0 0 1 9.4 4.4a8.4 8.4 0 1 0 10.2 10.2Z" fill="none" stroke="currentColor" stroke-width="1.6"></path></svg>
+      <select aria-label="<%= __('appearance') %>">
+        <% for (const mode of ['system','light','dark']) { %><option value="<%= mode %>"><%= __(mode) %></option><% } %>
+      </select>
+    </label>
+    <button type="button" class="menu-index" data-browse><%= __('browse') %></button>
+  </nav>
+</div></header></div>

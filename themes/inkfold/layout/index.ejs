@@ -1,0 +1,4 @@
+<% page.posts.forEach((post, index) => { %>
+  <%- partial('partials/article', {post, listing:true, entryId:'entry-'+(index+1)}) %>
+<% }); %>
+<%- partial('partials/pages') %>

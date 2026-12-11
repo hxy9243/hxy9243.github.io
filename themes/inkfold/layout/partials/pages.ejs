@@ -1,0 +1,3 @@
+<% if (page.total > 1) { %>
+<nav class="pages" aria-label="<%= __('navigation') %>"><%- paginator({prev_text:__('previous'),next_text:__('next'),mid_size:2}) %></nav>
+<% } %>

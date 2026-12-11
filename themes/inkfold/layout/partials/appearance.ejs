@@ -1,0 +1,14 @@
+const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+const themeKey = 'kevinhu.blog.appearance';
+let appearance = 'system';
+try {
+  const saved = localStorage.getItem(themeKey);
+  if (saved === 'dark' || saved === 'light') appearance = saved;
+} catch {}
+function applyTheme() {
+  const dark = appearance === 'dark' || (appearance === 'system' && systemTheme.matches);
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  document.documentElement.dataset.appearance = appearance;
+}
+applyTheme();
+systemTheme.addEventListener('change', applyTheme);

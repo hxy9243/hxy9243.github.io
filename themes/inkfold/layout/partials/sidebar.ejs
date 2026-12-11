@@ -1,0 +1,42 @@
+<form class="find-post" role="search" method="get" action="https://www.google.com/search">
+  <input type="hidden" name="sitesearch" value="<%= config.url %>">
+  <input type="search" name="q" required aria-label="<%= __('search') %>" placeholder="<%= __('search') %>">
+  <button aria-label="<%= __('search') %>"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="5.5"/><path d="m12 12 5 5"/></svg></button>
+</form>
+<%
+const categories = site.categories.sort('name').toArray().filter(c => c.length);
+const picks = (theme.featured_categories || []).map(name => categories.find(c => c.name === name)).filter(Boolean);
+const topics = picks.length ? picks : categories.slice(0,4);
+const rest = categories.filter(c => !topics.includes(c));
+const groups = new Map();
+site.posts.sort('date',-1).forEach(post => {
+  const year = date(post.date,'YYYY'), month = date(post.date,'MM');
+  if (!groups.has(year)) groups.set(year,new Map());
+  groups.get(year).set(month,date(post.date,'MMMM'));
+});
+%>
+<% if (topics.length) { %>
+<section class="topics-box"><%- partial('partials/horizon') %><div class="card-inside">
+  <h3><%= __('categories') %></h3>
+  <div class="topic-list"><% topics.forEach(c => { %><a href="<%= url_for(c.path) %>"><%= c.name %></a><% }); %></div>
+  <% if (rest.length) { %><details><summary><%= __('more_categories') %></summary>
+    <div class="topic-list"><% rest.forEach(c => { %><a href="<%= url_for(c.path) %>"><%= c.name %></a><% }); %></div>
+  </details><% } %>
+</div></section>
+<% } %>
+<section class="archive-box"><h3><a href="<%= url_for(config.archive_dir+'/') %>"><%= __('archives') %></a></h3>
+<div class="years">
+<% Array.from(groups).forEach(([year,months],index) => { %>
+  <% if (index === 3) { %><details class="older"><summary><%= __('earlier') %></summary><% } %>
+  <details><summary><%= year %></summary><div class="month-list">
+    <% months.forEach((name,month) => { %><a href="<%= url_for(config.archive_dir+'/'+year+'/'+month+'/') %>"><%= name %></a><% }); %>
+  </div></details>
+<% }); %>
+<% if (groups.size>3) { %></details><% } %>
+</div></section>
+<% if (site.tags.length) { %><details class="tag-dir"><summary><%= __('tags') %></summary><div class="all-tags">
+  <% site.tags.sort('name').forEach(tag => { if(tag.length) { %><a href="<%= url_for(tag.path) %>"><%= tag.name %></a><% } }); %>
+</div></details><% } %>
+<% if (is_home() && page.posts && page.posts.length) { %><details class="toc"><summary><%= __('on_page') %></summary>
+  <ol class="index-list"><% page.posts.forEach((post,i) => { %><li><a href="#entry-<%= i+1 %>"><%= post.title %></a></li><% }); %></ol>
+</details><% } %>
