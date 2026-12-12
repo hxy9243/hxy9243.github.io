@@ -140,8 +140,9 @@ button,select {font:inherit;color:inherit}button {cursor:pointer}
 .toc-box {background:var(--topics);padding:13px 16px}
 .tags-box {background:var(--archive);padding:13px 16px}
 .topics-box {background:var(--topics)}.archive-box {background:var(--archive);padding:13px 16px}
-.horizon {display:block;width:100%;height:clamp(48px,4.3vw,65px)}
-.card-inside {padding:12px 16px}
+.horizon-box {line-height:0}
+.horizon {display:block;width:100%;height:clamp(54px,4.8vw,72px)}
+.card-inside {padding:13px 16px}
 .topics-box h3,.archive-box h3 {margin:0 0 6px;font:600 16px/1.45 var(--sans);color:var(--ink)}
 .topic-list {display:grid;gap:0}.zh .topic-list {grid-template-columns:1fr 1fr}
 .topic-list a {padding:3px 0;width:fit-content;font:14px/1.42 var(--sans)}

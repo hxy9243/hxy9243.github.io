@@ -37,7 +37,7 @@ const cloudTags = topTags.slice().sort((a, b) => a.name.localeCompare(b.name, un
 </details></section>
 <% } %>
 <% if (topics.length) { %>
-<section class="sidebar-card topics-box"><%- partial('partials/horizon') %><div class="card-inside">
+<section class="sidebar-card topics-box"><div class="card-inside">
   <h3><%= __('categories') %></h3>
   <div class="topic-list"><% topics.forEach(c => { %><a href="<%= url_for(c.path) %>"><%= c.name %></a><% }); %></div>
   <% if (rest.length) { %><details><summary><%= __('more_categories') %></summary>
@@ -55,3 +55,4 @@ const cloudTags = topTags.slice().sort((a, b) => a.name.localeCompare(b.name, un
 <% }); %>
 <% if (groups.size>3) { %></details><% } %>
 </div></section>
+<div class="sidebar-card horizon-box" aria-hidden="true"><%- partial('partials/horizon') %></div>
