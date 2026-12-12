@@ -14,9 +14,30 @@ site.posts.sort('date',-1).forEach(post => {
   if (!groups.has(year)) groups.set(year,new Map());
   groups.get(year).set(month,date(post.date,'MMMM'));
 });
+const topTags = site.tags.toArray()
+  .filter(t => t.length)
+  .sort((a, b) => b.length - a.length || a.name.localeCompare(b.name))
+  .slice(0, 20);
+const maxTagCount = topTags.length ? topTags[0].length : 1;
+const minTagCount = topTags.length ? topTags[topTags.length - 1].length : 1;
+const cloudTags = topTags.slice().sort((a, b) => a.name.localeCompare(b.name, undefined, {sensitivity: 'base'}));
 %>
+<% if (is_home() && page.posts && page.posts.length) { %>
+<section class="sidebar-card toc-box"><details class="toc" open><summary><%= __('on_page') %></summary>
+  <ol class="index-list"><% page.posts.forEach((post,i) => { %><li><a href="#entry-<%= i+1 %>"><%= post.title %></a></li><% }); %></ol>
+</details></section>
+<% } %>
+<% if (cloudTags.length) { %>
+<section class="sidebar-card tags-box"><details class="tag-dir" open><summary><%= __('tags') %></summary>
+  <div class="tag-cloud"><% cloudTags.forEach(tag => {
+    const ratio = maxTagCount === minTagCount ? 0.5 : (tag.length - minTagCount) / (maxTagCount - minTagCount);
+    const size = (11.5 + ratio * 7).toFixed(2);
+    const tier = ratio >= 0.7 ? 4 : ratio >= 0.4 ? 3 : ratio >= 0.18 ? 2 : 1;
+  %><a href="<%= url_for(tag.path) %>" class="cloud-tag" data-tier="<%= tier %>" style="font-size:<%= size %>px" title="<%= tag.name %> (<%= tag.length %>)"><%= tag.name %></a><% }); %></div>
+</details></section>
+<% } %>
 <% if (topics.length) { %>
-<section class="topics-box"><%- partial('partials/horizon') %><div class="card-inside">
+<section class="sidebar-card topics-box"><%- partial('partials/horizon') %><div class="card-inside">
   <h3><%= __('categories') %></h3>
   <div class="topic-list"><% topics.forEach(c => { %><a href="<%= url_for(c.path) %>"><%= c.name %></a><% }); %></div>
   <% if (rest.length) { %><details><summary><%= __('more_categories') %></summary>
@@ -24,7 +45,7 @@ site.posts.sort('date',-1).forEach(post => {
   </details><% } %>
 </div></section>
 <% } %>
-<section class="archive-box"><h3><a href="<%= url_for(config.archive_dir+'/') %>"><%= __('archives') %></a></h3>
+<section class="sidebar-card archive-box"><h3><a href="<%= url_for(config.archive_dir+'/') %>"><%= __('archives') %></a></h3>
 <div class="years">
 <% Array.from(groups).forEach(([year,months],index) => { %>
   <% if (index === 3) { %><details class="older"><summary><%= __('earlier') %></summary><% } %>
@@ -34,9 +55,3 @@ site.posts.sort('date',-1).forEach(post => {
 <% }); %>
 <% if (groups.size>3) { %></details><% } %>
 </div></section>
-<% if (site.tags.length) { %><details class="tag-dir"><summary><%= __('tags') %></summary><div class="all-tags">
-  <% site.tags.sort('name').forEach(tag => { if(tag.length) { %><a href="<%= url_for(tag.path) %>"><%= tag.name %></a><% } }); %>
-</div></details><% } %>
-<% if (is_home() && page.posts && page.posts.length) { %><details class="toc"><summary><%= __('on_page') %></summary>
-  <ol class="index-list"><% page.posts.forEach((post,i) => { %><li><a href="#entry-<%= i+1 %>"><%= post.title %></a></li><% }); %></ol>
-</details><% } %>
