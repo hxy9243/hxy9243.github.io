@@ -61,44 +61,66 @@ document.addEventListener('keydown',e=>{
 });
 
 const themeToggle = document.querySelector('.theme-toggle');
+const themeOptions = themeToggle ? Array.from(themeToggle.querySelectorAll('.theme-opt')) : [];
 let themeTimer = 0;
 function syncThemeToggle() {
-  if (!themeToggle) return;
-  const dark = document.documentElement.dataset.theme === 'dark';
-  themeToggle.setAttribute('aria-pressed', String(dark));
-  const label = dark ? themeToggle.dataset.labelLight : themeToggle.dataset.labelDark;
-  if (label) {
-    themeToggle.setAttribute('aria-label', label);
-    themeToggle.title = label;
+  for (const btn of themeOptions) {
+    const active = btn.dataset.mode === appearance;
+    btn.setAttribute('aria-checked', String(active));
+    btn.tabIndex = active ? 0 : -1;
   }
 }
-if (themeToggle) {
+function setAppearance(next) {
+  if (next === appearance) return;
+  const prevTheme = document.documentElement.dataset.theme;
+  appearance = next;
+  try { localStorage.setItem(themeKey, appearance); } catch {}
+  const nextDark = appearance === 'dark' || (appearance === 'system' && systemTheme.matches);
+  const nextTheme = nextDark ? 'dark' : 'light';
+  if (!reducedMotion.matches && nextTheme !== prevTheme) {
+    headerBox.classList.add('theme-switching');
+    clearTimeout(themeTimer);
+    themeTimer = setTimeout(() => headerBox.classList.remove('theme-switching'), 430);
+  }
+  applyTheme();
   syncThemeToggle();
-  themeToggle.addEventListener('click', () => {
-    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-    appearance = next;
-    try { localStorage.setItem(themeKey, appearance); } catch {}
-    if (!reducedMotion.matches) {
+}
+if (themeOptions.length) {
+  syncThemeToggle();
+  for (const btn of themeOptions) {
+    btn.addEventListener('click', () => setAppearance(btn.dataset.mode));
+    btn.addEventListener('keydown', event => {
+      const idx = themeOptions.indexOf(btn);
+      let nextIdx = -1;
+      if (event.key === 'ArrowRight' || event.key === 'ArrowDown') nextIdx = (idx + 1) % themeOptions.length;
+      else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') nextIdx = (idx + themeOptions.length - 1) % themeOptions.length;
+      if (nextIdx >= 0) {
+        event.preventDefault();
+        setAppearance(themeOptions[nextIdx].dataset.mode);
+        themeOptions[nextIdx].focus();
+      }
+    });
+  }
+  systemTheme.addEventListener('change', () => {
+    if (appearance === 'system' && !reducedMotion.matches) {
       headerBox.classList.add('theme-switching');
       clearTimeout(themeTimer);
       themeTimer = setTimeout(() => headerBox.classList.remove('theme-switching'), 430);
     }
-    applyTheme();
     syncThemeToggle();
   });
-  systemTheme.addEventListener('change', syncThemeToggle);
 }
 
 const skyHeader = document.querySelector('.sky-header');
-const starLayers = skyHeader ? Array.from(skyHeader.querySelectorAll('.star-layer')) : [];
-if (skyHeader && starLayers.length) {
-  let targetX = 0, targetY = 0, curX = 0, curY = 0, starFrame = 0;
-  function animateStars() {
-    starFrame = 0;
+const skyLayers = skyHeader ? Array.from(skyHeader.querySelectorAll('.star-layer,.cloud-layer')) : [];
+if (skyHeader && skyLayers.length) {
+  let targetX = 0, targetY = 0, curX = 0, curY = 0, skyFrame = 0;
+  function animateSky() {
+    skyFrame = 0;
     if (reducedMotion.matches) {
       curX = targetX = 0;
       curY = targetY = 0;
-      for (const layer of starLayers) layer.style.transform = '';
+      for (const layer of skyLayers) layer.style.transform = '';
       return;
     }
     curX += (targetX - curX) * 0.09;
@@ -108,35 +130,34 @@ if (skyHeader && starLayers.length) {
       curX = targetX;
       curY = targetY;
     }
-    for (const layer of starLayers) {
+    for (const layer of skyLayers) {
       const depth = parseFloat(layer.dataset.depth) || 1;
       layer.style.transform = `translate3d(${(curX * depth).toFixed(2)}px,${(curY * depth).toFixed(2)}px,0)`;
     }
-    if (!settled) starFrame = requestAnimationFrame(animateStars);
+    if (!settled) skyFrame = requestAnimationFrame(animateSky);
   }
-  function scheduleStars() {
-    if (!starFrame) starFrame = requestAnimationFrame(animateStars);
+  function scheduleSky() {
+    if (!skyFrame) skyFrame = requestAnimationFrame(animateSky);
   }
   skyHeader.addEventListener('pointermove', event => {
     if (event.pointerType === 'touch' || reducedMotion.matches) return;
-    if (headerBox.dataset.theme !== 'dark') return;
     const rect = skyHeader.getBoundingClientRect();
     if (!rect.width || !rect.height) return;
     const nx = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
     const ny = ((event.clientY - rect.top) / rect.height - 0.5) * 2;
     targetX = -Math.max(-1, Math.min(1, nx)) * 10;
     targetY = -Math.max(-1, Math.min(1, ny)) * 6;
-    scheduleStars();
+    scheduleSky();
   }, {passive: true});
   skyHeader.addEventListener('pointerleave', () => {
     targetX = 0;
     targetY = 0;
-    scheduleStars();
+    scheduleSky();
   });
   reducedMotion.addEventListener('change', () => {
     if (reducedMotion.matches) {
       targetX = targetY = 0;
-      scheduleStars();
+      scheduleSky();
     }
   });
 }
