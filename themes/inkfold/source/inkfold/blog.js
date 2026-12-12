@@ -61,32 +61,54 @@ document.addEventListener('keydown',e=>{
 });
 
 const themeToggle = document.querySelector('.theme-toggle');
+const themeOptions = themeToggle ? Array.from(themeToggle.querySelectorAll('.theme-opt')) : [];
 let themeTimer = 0;
 function syncThemeToggle() {
-  if (!themeToggle) return;
-  const dark = document.documentElement.dataset.theme === 'dark';
-  themeToggle.setAttribute('aria-pressed', String(dark));
-  const label = dark ? themeToggle.dataset.labelLight : themeToggle.dataset.labelDark;
-  if (label) {
-    themeToggle.setAttribute('aria-label', label);
-    themeToggle.title = label;
+  for (const btn of themeOptions) {
+    const active = btn.dataset.mode === appearance;
+    btn.setAttribute('aria-checked', String(active));
+    btn.tabIndex = active ? 0 : -1;
   }
 }
-if (themeToggle) {
+function setAppearance(next) {
+  if (next === appearance) return;
+  const prevTheme = document.documentElement.dataset.theme;
+  appearance = next;
+  try { localStorage.setItem(themeKey, appearance); } catch {}
+  const nextDark = appearance === 'dark' || (appearance === 'system' && systemTheme.matches);
+  const nextTheme = nextDark ? 'dark' : 'light';
+  if (!reducedMotion.matches && nextTheme !== prevTheme) {
+    headerBox.classList.add('theme-switching');
+    clearTimeout(themeTimer);
+    themeTimer = setTimeout(() => headerBox.classList.remove('theme-switching'), 430);
+  }
+  applyTheme();
   syncThemeToggle();
-  themeToggle.addEventListener('click', () => {
-    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-    appearance = next;
-    try { localStorage.setItem(themeKey, appearance); } catch {}
-    if (!reducedMotion.matches) {
+}
+if (themeOptions.length) {
+  syncThemeToggle();
+  for (const btn of themeOptions) {
+    btn.addEventListener('click', () => setAppearance(btn.dataset.mode));
+    btn.addEventListener('keydown', event => {
+      const idx = themeOptions.indexOf(btn);
+      let nextIdx = -1;
+      if (event.key === 'ArrowRight' || event.key === 'ArrowDown') nextIdx = (idx + 1) % themeOptions.length;
+      else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') nextIdx = (idx + themeOptions.length - 1) % themeOptions.length;
+      if (nextIdx >= 0) {
+        event.preventDefault();
+        setAppearance(themeOptions[nextIdx].dataset.mode);
+        themeOptions[nextIdx].focus();
+      }
+    });
+  }
+  systemTheme.addEventListener('change', () => {
+    if (appearance === 'system' && !reducedMotion.matches) {
       headerBox.classList.add('theme-switching');
       clearTimeout(themeTimer);
       themeTimer = setTimeout(() => headerBox.classList.remove('theme-switching'), 430);
     }
-    applyTheme();
     syncThemeToggle();
   });
-  systemTheme.addEventListener('change', syncThemeToggle);
 }
 
 const skyHeader = document.querySelector('.sky-header');

@@ -162,31 +162,26 @@
     <a href="<%= url_for('/') %>"><%= __('writing') %></a>
     <% if (theme.about) { %><a href="<%= url_for(theme.about) %>"><%= __('about') %></a><% } %>
     <% if (theme.edition_url) { %><a href="<%= theme.edition_url %>"><%= theme.edition_label %></a><% } %>
-    <button type="button" class="theme-toggle" aria-label="<%= __('appearance') %>" aria-pressed="false" data-label-dark="<%= __('switch_to_dark') %>" data-label-light="<%= __('switch_to_light') %>">
-      <span class="toggle-track" aria-hidden="true">
-        <span class="toggle-stars">
-          <svg viewBox="0 0 20 20" fill="currentColor">
-            <circle cx="5.2" cy="6.8" r="1.15"/>
-            <circle cx="11.2" cy="14.2" r=".9"/>
-            <path d="M13.2 4.6l.45 1.35 1.35.45-1.35.45-.45 1.35-.45-1.35-1.35-.45 1.35-.45z"/>
-          </svg>
-        </span>
-        <span class="toggle-clouds">
-          <svg viewBox="0 0 20 20" fill="currentColor">
-            <path d="M5.4 13.8h8.4a2.4 2.4 0 0 0 .25-4.78 3.25 3.25 0 0 0-6.2-.85A2.15 2.15 0 0 0 5.4 13.8Z"/>
-          </svg>
-        </span>
-        <span class="toggle-thumb">
-          <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-            <circle cx="12" cy="12" r="4.1" fill="currentColor" stroke="none"/>
-            <path d="M12 2.6v2.2m0 14.4v2.2M2.6 12h2.2m14.4 0h2.2M5.4 5.4l1.55 1.55m10.1 10.1L18.6 18.6M5.4 18.6l1.55-1.55m10.1-10.1L18.6 5.4"/>
-          </svg>
-          <svg class="moon-icon" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M19.8 14.5A8.2 8.2 0 0 1 9.5 4.2a8.4 8.4 0 1 0 10.3 10.3Z"/>
-          </svg>
-        </span>
-      </span>
-    </button>
+    <div class="theme-toggle" role="radiogroup" aria-label="<%= __('appearance') %>">
+      <span class="toggle-thumb" aria-hidden="true"></span>
+      <button type="button" class="theme-opt" role="radio" data-mode="light" aria-checked="false" aria-label="<%= __('light') %>" title="<%= __('light') %>">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4.1" fill="currentColor" stroke="none"/>
+          <path d="M12 2.6v2.2m0 14.4v2.2M2.6 12h2.2m14.4 0h2.2M5.4 5.4l1.55 1.55m10.1 10.1L18.6 18.6M5.4 18.6l1.55-1.55m10.1-10.1L18.6 5.4"/>
+        </svg>
+      </button>
+      <button type="button" class="theme-opt" role="radio" data-mode="system" aria-checked="false" aria-label="<%= __('system') %>" title="<%= __('system') %>">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-width="1.85"/>
+          <path d="M12 4.5a7.5 7.5 0 0 1 0 15Z" fill="currentColor"/>
+        </svg>
+      </button>
+      <button type="button" class="theme-opt" role="radio" data-mode="dark" aria-checked="false" aria-label="<%= __('dark') %>" title="<%= __('dark') %>">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M19.8 14.5A8.2 8.2 0 0 1 9.5 4.2a8.4 8.4 0 1 0 10.3 10.3Z"/>
+        </svg>
+      </button>
+    </div>
     <button type="button" class="menu-index" data-browse><%= __('browse') %></button>
   </nav>
 </div></header></div>
