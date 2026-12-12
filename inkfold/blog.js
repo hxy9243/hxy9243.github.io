@@ -154,6 +154,50 @@ if (skyHeader && skyLayers.length) {
     targetY = 0;
     scheduleSky();
   });
+  const isMobileMotion = matchMedia('(hover: none), (pointer: coarse)').matches || 'ontouchstart' in window;
+  if (isMobileMotion && typeof DeviceOrientationEvent !== 'undefined') {
+    let baseX = null, baseY = null, hasOrientationData = false, permissionAsked = false;
+    function readTilt(event) {
+      if (event.gamma == null || event.beta == null) return null;
+      const angle = (screen.orientation && typeof screen.orientation.angle === 'number')
+        ? screen.orientation.angle
+        : (typeof window.orientation === 'number' ? window.orientation : 0);
+      if (angle === 90) return {x: event.beta, y: -event.gamma};
+      if (angle === -90 || angle === 270) return {x: -event.beta, y: event.gamma};
+      if (angle === 180) return {x: -event.gamma, y: -event.beta};
+      return {x: event.gamma, y: event.beta};
+    }
+    function handleOrientation(event) {
+      if (reducedMotion.matches) return;
+      if (window.scrollY > (sizes ? sizes.distance : 264)) return;
+      const tilt = readTilt(event);
+      if (!tilt) return;
+      hasOrientationData = true;
+      if (baseX === null || baseY === null) {
+        baseX = tilt.x;
+        baseY = tilt.y;
+        return;
+      }
+      baseX += (tilt.x - baseX) * 0.008;
+      baseY += (tilt.y - baseY) * 0.008;
+      const nx = Math.max(-1, Math.min(1, (tilt.x - baseX) / 18));
+      const ny = Math.max(-1, Math.min(1, (tilt.y - baseY) / 18));
+      targetX = -nx * 10;
+      targetY = -ny * 6;
+      scheduleSky();
+    }
+    window.addEventListener('deviceorientation', handleOrientation, {passive: true});
+    window.addEventListener('orientationchange', () => { baseX = baseY = null; });
+    if (typeof DeviceOrientationEvent.requestPermission === 'function') {
+      const requestMotion = () => {
+        if (hasOrientationData || permissionAsked) return;
+        permissionAsked = true;
+        DeviceOrientationEvent.requestPermission().catch(() => {});
+      };
+      skyHeader.addEventListener('touchend', requestMotion, {passive: true});
+      skyHeader.addEventListener('click', requestMotion);
+    }
+  }
   reducedMotion.addEventListener('change', () => {
     if (reducedMotion.matches) {
       targetX = targetY = 0;
