@@ -1,4 +1,4 @@
-title: Is Software Engineering Gone as a Job?
+title: Is Software Engineering Dead?
 date: 2026-03-07 22:29:39
 tags: ["AI","Software Engineering"]
 category: "Tech"
