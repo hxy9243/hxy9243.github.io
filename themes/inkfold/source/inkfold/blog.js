@@ -112,15 +112,15 @@ if (themeOptions.length) {
 }
 
 const skyHeader = document.querySelector('.sky-header');
-const starLayers = skyHeader ? Array.from(skyHeader.querySelectorAll('.star-layer')) : [];
-if (skyHeader && starLayers.length) {
-  let targetX = 0, targetY = 0, curX = 0, curY = 0, starFrame = 0;
-  function animateStars() {
-    starFrame = 0;
+const skyLayers = skyHeader ? Array.from(skyHeader.querySelectorAll('.star-layer,.cloud-layer')) : [];
+if (skyHeader && skyLayers.length) {
+  let targetX = 0, targetY = 0, curX = 0, curY = 0, skyFrame = 0;
+  function animateSky() {
+    skyFrame = 0;
     if (reducedMotion.matches) {
       curX = targetX = 0;
       curY = targetY = 0;
-      for (const layer of starLayers) layer.style.transform = '';
+      for (const layer of skyLayers) layer.style.transform = '';
       return;
     }
     curX += (targetX - curX) * 0.09;
@@ -130,35 +130,34 @@ if (skyHeader && starLayers.length) {
       curX = targetX;
       curY = targetY;
     }
-    for (const layer of starLayers) {
+    for (const layer of skyLayers) {
       const depth = parseFloat(layer.dataset.depth) || 1;
       layer.style.transform = `translate3d(${(curX * depth).toFixed(2)}px,${(curY * depth).toFixed(2)}px,0)`;
     }
-    if (!settled) starFrame = requestAnimationFrame(animateStars);
+    if (!settled) skyFrame = requestAnimationFrame(animateSky);
   }
-  function scheduleStars() {
-    if (!starFrame) starFrame = requestAnimationFrame(animateStars);
+  function scheduleSky() {
+    if (!skyFrame) skyFrame = requestAnimationFrame(animateSky);
   }
   skyHeader.addEventListener('pointermove', event => {
     if (event.pointerType === 'touch' || reducedMotion.matches) return;
-    if (headerBox.dataset.theme !== 'dark') return;
     const rect = skyHeader.getBoundingClientRect();
     if (!rect.width || !rect.height) return;
     const nx = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
     const ny = ((event.clientY - rect.top) / rect.height - 0.5) * 2;
     targetX = -Math.max(-1, Math.min(1, nx)) * 10;
     targetY = -Math.max(-1, Math.min(1, ny)) * 6;
-    scheduleStars();
+    scheduleSky();
   }, {passive: true});
   skyHeader.addEventListener('pointerleave', () => {
     targetX = 0;
     targetY = 0;
-    scheduleStars();
+    scheduleSky();
   });
   reducedMotion.addEventListener('change', () => {
     if (reducedMotion.matches) {
       targetX = targetY = 0;
-      scheduleStars();
+      scheduleSky();
     }
   });
 }
