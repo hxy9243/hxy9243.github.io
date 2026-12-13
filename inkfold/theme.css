@@ -33,8 +33,8 @@ button,select {font:inherit;color:inherit}button {cursor:pointer}
 .head-inner {max-width:1440px;height:100%;margin:auto;position:relative}
 .sky-header .mast {position:absolute;inset:0;pointer-events:none}
 .brand,.tagline {position:absolute;left:50%;top:50%;white-space:nowrap;transform-origin:center}
-.brand {pointer-events:auto;font:500 clamp(40px,4vw,58px)/1.13 var(--sans);letter-spacing:-.045em;transform:translate(calc(-50% + var(--tx,0px)),calc(-50% + var(--ty,-14px))) scale(var(--ts,1))}
-.brand:hover {text-decoration:none}.brand span {font-size:.75em}
+.brand {display:inline-flex;align-items:center;gap:.36em;pointer-events:auto;font:500 clamp(40px,4vw,58px)/1.13 var(--sans);letter-spacing:-.045em;transform:translate(calc(-50% + var(--tx,0px)),calc(-50% + var(--ty,-14px))) scale(var(--ts,1))}
+.brand:hover {text-decoration:none}.brand span {font-size:.75em}.brand-logo {width:.82em;height:.82em;flex:none;display:block}
 .tagline {color:var(--muted);font:italic 20px/1.3 var(--serif);transform:translate(calc(-50% + var(--sx,0px)),calc(-50% + var(--sy,43px))) scale(var(--ss,1))}
 .sky-header nav {position:absolute;right:clamp(16px,3.2vw,48px);top:11px;display:flex;align-items:center;gap:18px;font:13px/1.4 var(--sans);color:var(--muted)}
 .theme-toggle {position:relative;display:inline-grid;grid-template-columns:repeat(3,22px);align-items:center;width:72px;height:26px;padding:2px;border-radius:999px;overflow:hidden;background-color:#D0DDEE;background-image:linear-gradient(135deg,#C4D4E8 0%,#DFE8F4 100%);border:1px solid #ADBED4;box-shadow:inset 0 1px 2px rgba(37,57,85,.13),0 1px 0 rgba(255,255,255,.55);transition:background-color 400ms cubic-bezier(.4,0,.2,1),border-color 400ms cubic-bezier(.4,0,.2,1),box-shadow 400ms cubic-bezier(.4,0,.2,1)}
