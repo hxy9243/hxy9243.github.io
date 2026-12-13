@@ -155,7 +155,7 @@
 </div>
 <div class="head-inner">
   <div class="mast">
-    <a class="brand" href="<%= url_for('/') %>"><%= config.title %></a>
+    <a class="brand" href="<%= url_for('/') %>"><% if (theme.logo) { %><img class="brand-logo" src="<%= url_for(theme.logo) %>" alt="" aria-hidden="true"><% } %><%= config.title %></a>
     <i class="tagline"><%= config.subtitle %></i>
   </div>
   <button type="button" class="nav-button" aria-expanded="false" aria-controls="site-nav" aria-label="<%= __('navigation') %>">☰</button>

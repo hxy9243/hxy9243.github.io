@@ -4,6 +4,8 @@ edition_url: https://kevinhu.me/
 social_label: '@Oldgunix'
 social_url: https://twitter.com/Oldgunix
 favicon: /favicon.png
+favicon_svg: /favicon.svg
+logo: /favicon.svg
 analytics_id: G-8ENJJHKTMX
 featured_categories:
   - AI
