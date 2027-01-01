@@ -11,7 +11,7 @@ tags:
 
 ## From An Old Hobby
 
-I practiced Chinese calligraphy when I was very young and gave it up after a while. Still, it stuck with me every time I picked up a pen. It also taught me to appreciate the art. Earlier this year, when the whole internet was buzzing about what large language models could do, I decided to give them a calligraphy challenge and see just how “intelligent” they were.
+I practiced Chinese calligraphy when I was very young and gave it up after a while. Still, it stuck with me every time I picked up a pen. It also taught me to appreciate the art. Earlier this year, when the whole internet was buzzing about what large language models could do, I decided to give them a calligraphy challenge and see just how &quot;intelligent&quot; they were.
 
 The idea was simple. If I gave AI a piece of calligraphy, could it reproduce the shapes and write them in the right stroke order? The results quickly showed me where even the best models I tried struggled. The gap between what they could do and what I had in mind gave me something to work on.
 
@@ -49,7 +49,7 @@ I started with fonts because they already gave me the shapes I was aiming for. I
 
 But problems quickly emerged.
 
-Take a look at 目, the character for “eye.” There are two short horizontal strokes inside the box. Look at where they meet the left side.
+Take a look at 目, the character for &quot;eye.&quot; There are two short horizontal strokes inside the box. Look at where they meet the left side.
 
 When you write 目, the very first stroke is the vertical line on the left. By the time you lift your brush, how much of those two little horizontal lines should you be able to see?
 
@@ -77,11 +77,11 @@ I was pretty close to giving up again.
 
 It occurred to me that I was spending an awful lot of effort trying to get the outside of a brushstroke right. What I really wanted to know was where the brush went.
 
-When I was learning calligraphy as a kid, we often talked about giving a character “bones.” Before the brush even touches the paper, you picture the structure of the character and where its strokes will go.
+When I was learning calligraphy as a kid, we often talked about giving a character &quot;bones.&quot; Before the brush even touches the paper, you picture the structure of the character and where its strokes will go.
 
 Just when I was stuck, I thought of trying something different. What if I started with the bones? I could figure out where they went, then use them to guide the brush. That would give me more control over each stroke’s shape and where to smooth it.
 
-I reused the morphing algorithm to align the reference strokes with the target font. From each warped stroke, I estimated a smooth centerline, or “bone,” and worked outward from it to estimate the stroke’s width. The resulting ribbons help decide which stroke should reveal each bit of the font’s ink. At a crossing, two strokes can share some of that ink.
+I reused the morphing algorithm to align the reference strokes with the target font. From each warped stroke, I estimated a smooth centerline, or &quot;bone,&quot; and worked outward from it to estimate the stroke’s width. The resulting ribbons help decide which stroke should reveal each bit of the font’s ink. At a crossing, two strokes can share some of that ink.
 
 To estimate the width of a horizontal stroke, the engine measures how far nearby pixels in that stroke’s warped layer lie from the bone, perpendicular to its direction. It sorts those distances and uses the 90th percentile as an estimate of the local **half-width**. A few stray pixels can lie much farther out without setting the width of the whole stroke. The engine then smooths the width estimates along the stroke. What started as an AI generation problem had become an image alignment and geometry problem.
 
@@ -99,7 +99,7 @@ There’s a fair amount of computer vision code behind [the version I ended up w
 
 Of all the versions I tried, this was the first one that came close to what I’d pictured. I liked watching it write.
 
-I still sometimes spot problems. One early example was 風, the character for “wind.”
+I still sometimes spot problems. One early example was 風, the character for &quot;wind.&quot;
 
 In that animation, the brush stopped laying down ink a quarter of the way through the second stroke. For the next half of the time allotted to that stroke, nothing happened. Pieces of the missing middle turned up later, as the computer wrote other strokes.
 
@@ -125,7 +125,7 @@ This was my first step toward teaching AI to write calligraphy. And I think this
 
 There’s still a lot of intuition in writing calligraphy that I find hard to capture in instructions. There’s still a long way to go before it can write as freely as a person. In more sophisticated calligraphy, the size and position of each character and the spaces between them all vary. Even within a single piece, the same character can be written in completely different ways. Those nuances are still beyond what my system can handle.
 
-Spotting those gaps is how we can keep improving what AI helps us build. I think of that ability as “taste.” It comes from repeated practice and can be hard to put into words or prompts. And this is where we can guide AI by closing these gaps.
+Spotting those gaps is how we can keep improving what AI helps us build. I think of that ability as &quot;taste.&quot; It comes from repeated practice and can be hard to put into words or prompts. And this is where we can guide AI by closing these gaps.
 
 It took many tries to get a result I liked. Along the way, AI taught me quite a few things about calligraphy, computer-generated graphics, web design, and how to research and evaluate ideas. It also helped me understand and appreciate the art.
 
