@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  
+  <title>How I Teach AI to Write Chinese Calligraphy · Kevin Hu&#39;s Blog</title>
+  <link rel="canonical" href="https://blog.kevinhu.me/2026/12/20/how-i-teach-ai-to-write-chinese-calligraphy/">
+  <meta name="description" content="From An Old HobbyI practiced Chinese calligraphy when I was very young and gave it up after a while. Still, it stuck with me every time I picked up a pen. It also taught me to appreciate the art. Earl">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How I Teach AI to Write Chinese Calligraphy">
+<meta property="og:url" content="https://blog.kevinhu.me/2026/12/20/how-i-teach-ai-to-write-chinese-calligraphy/index.html">
+<meta property="og:site_name" content="Kevin Hu&#39;s Blog">
+<meta property="og:description" content="From An Old HobbyI practiced Chinese calligraphy when I was very young and gave it up after a while. Still, it stuck with me every time I picked up a pen. It also taught me to appreciate the art. Earl">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://blog.kevinhu.me/images/teaching-ai-chinese-calligraphy/early-video-model.png">
+<meta property="og:image" content="https://blog.kevinhu.me/images/teaching-ai-chinese-calligraphy/mu-stroke-ownership.png">
+<meta property="og:image" content="https://blog.kevinhu.me/images/teaching-ai-chinese-calligraphy/yue-silhouette-comparison.png">
+<meta property="og:image" content="https://blog.kevinhu.me/images/teaching-ai-chinese-calligraphy/bone-alignment.png">
+<meta property="og:image" content="https://blog.kevinhu.me/images/teaching-ai-chinese-calligraphy/bone-ribbon.png">
+<meta property="og:image" content="https://blog.kevinhu.me/images/teaching-ai-chinese-calligraphy/wind-regression.png">
+<meta property="og:image" content="https://blog.kevinhu.me/images/teaching-ai-chinese-calligraphy/spring-couplets.gif">
+<meta property="article:published_time" content="2026-12-20T08:00:00.000Z">
+<meta property="article:modified_time" content="2027-01-01T05:56:27.634Z">
+<meta property="article:author" content="Kevin Hu">
+<meta property="article:tag" content="AI">
+<meta property="article:tag" content="programming">
+<meta property="article:tag" content="calligraphy">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://blog.kevinhu.me/images/teaching-ai-chinese-calligraphy/early-video-model.png">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" href="/favicon.png"><link rel="apple-touch-icon" href="/favicon.png">
+  <script>const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+const themeKey = 'kevinhu.blog.appearance';
+let appearance = 'system';
+try {
+  const saved = localStorage.getItem(themeKey);
+  if (saved === 'dark' || saved === 'light') appearance = saved;
+} catch {}
+function applyTheme() {
+  const dark = appearance === 'dark' || (appearance === 'system' && systemTheme.matches);
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  document.documentElement.dataset.appearance = appearance;
+}
+applyTheme();
+systemTheme.addEventListener('change', applyTheme);
+</script>
+  
+<link rel="stylesheet" href="/inkfold/theme.css">
+
+  <script src="/inkfold/blog.js" defer></script>
+  
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-8ENJJHKTMX"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-8ENJJHKTMX');</script>
+  
+<!-- hexo injector head_end start -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.12.0/dist/katex.min.css">
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/hexo-math@4.0.0/dist/style.css">
+<!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.3.0"></head>
+<body><div class="wrap en">
+  <div class="sky-space">
+<header class="sky-header">
+<div class="stars-stage" aria-hidden="true">
+<svg class="stars wide" viewBox="0 0 1440 264" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="star-grad-w" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="264">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1"/>
+      <stop offset="26%" stop-color="#E8F2FF" stop-opacity=".95"/>
+      <stop offset="56%" stop-color="#B0C8E2" stop-opacity=".66"/>
+      <stop offset="84%" stop-color="#86A1C0" stop-opacity=".36"/>
+      <stop offset="100%" stop-color="#6F8AA9" stop-opacity=".18"/>
+    </linearGradient>
+    <linearGradient id="star-line-w" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="264">
+      <stop offset="0%" stop-color="#E8F2FF" stop-opacity=".55"/>
+      <stop offset="48%" stop-color="#A8C2DE" stop-opacity=".36"/>
+      <stop offset="85%" stop-color="#809BB9" stop-opacity=".18"/>
+      <stop offset="100%" stop-color="#6F8AA9" stop-opacity=".08"/>
+    </linearGradient>
+    <radialGradient id="star-glow-w">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity=".55"/>
+      <stop offset="45%" stop-color="#D8E9FA" stop-opacity=".18"/>
+      <stop offset="100%" stop-color="#D8E9FA" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <g class="star-layer" data-depth="0.35" fill="url(#star-grad-w)">
+    <circle cx="18" cy="24" r=".85" opacity=".9"/><circle cx="48" cy="14" r=".75" opacity=".82"/>
+    <circle cx="78" cy="30" r=".8" opacity=".85"/><circle cx="114" cy="16" r=".7" opacity=".82"/>
+    <circle cx="136" cy="48" r=".85" opacity=".8"/><circle cx="170" cy="18" r=".8" opacity=".88"/>
+    <circle cx="204" cy="26" r=".75" opacity=".86"/><circle cx="242" cy="64" r=".75" opacity=".76"/>
+    <circle cx="278" cy="15" r=".85" opacity=".9"/><circle cx="318" cy="16" r=".9" opacity=".92"/>
+    <circle cx="352" cy="38" r=".75" opacity=".82"/><circle cx="384" cy="54" r=".8" opacity=".8"/>
+    <circle cx="412" cy="17" r=".75" opacity=".86"/><circle cx="446" cy="19" r=".85" opacity=".9"/>
+    <circle cx="494" cy="14" r=".75" opacity=".85"/><circle cx="512" cy="68" r=".75" opacity=".76"/>
+    <circle cx="546" cy="18" r=".8" opacity=".88"/><circle cx="586" cy="15" r=".9" opacity=".9"/>
+    <circle cx="634" cy="48" r=".75" opacity=".8"/><circle cx="672" cy="14" r=".8" opacity=".9"/>
+    <circle cx="708" cy="19" r=".85" opacity=".92"/><circle cx="748" cy="54" r=".7" opacity=".72"/>
+    <circle cx="764" cy="14" r=".8" opacity=".88"/><circle cx="814" cy="17" r=".9" opacity=".9"/>
+    <circle cx="852" cy="32" r=".75" opacity=".84"/><circle cx="868" cy="62" r=".75" opacity=".78"/>
+    <circle cx="910" cy="14" r=".8" opacity=".88"/><circle cx="942" cy="46" r=".85" opacity=".82"/>
+    <circle cx="972" cy="16" r=".75" opacity=".86"/><circle cx="1010" cy="16" r=".9" opacity=".92"/>
+    <circle cx="1044" cy="36" r=".75" opacity=".82"/><circle cx="1064" cy="58" r=".75" opacity=".8"/>
+    <circle cx="1106" cy="15" r=".8" opacity=".88"/><circle cx="1132" cy="20" r=".85" opacity=".88"/>
+    <circle cx="1168" cy="34" r=".75" opacity=".82"/><circle cx="1196" cy="48" r=".8" opacity=".8"/>
+    <circle cx="1226" cy="17" r=".8" opacity=".86"/><circle cx="1264" cy="19" r=".9" opacity=".9"/>
+    <circle cx="1300" cy="28" r=".75" opacity=".84"/><circle cx="1334" cy="38" r=".8" opacity=".84"/>
+    <circle cx="1370" cy="16" r=".8" opacity=".88"/><circle cx="1410" cy="24" r=".85" opacity=".88"/>
+    <circle cx="36" cy="108" r=".8" opacity=".8"/><circle cx="84" cy="168" r=".8" opacity=".78"/>
+    <circle cx="148" cy="166" r=".85" opacity=".78"/><circle cx="218" cy="160" r=".75" opacity=".76"/>
+    <circle cx="268" cy="148" r=".75" opacity=".76"/><circle cx="348" cy="112" r=".8" opacity=".78"/>
+    <circle cx="418" cy="172" r=".85" opacity=".76"/><circle cx="478" cy="118" r=".7" opacity=".7"/>
+    <circle cx="548" cy="186" r=".75" opacity=".7"/><circle cx="904" cy="176" r=".75" opacity=".72"/>
+    <circle cx="954" cy="126" r=".75" opacity=".74"/><circle cx="1032" cy="154" r=".8" opacity=".78"/>
+    <circle cx="1152" cy="108" r=".75" opacity=".78"/><circle cx="1244" cy="168" r=".85" opacity=".78"/>
+    <circle cx="1322" cy="146" r=".8" opacity=".78"/><circle cx="1366" cy="134" r=".8" opacity=".8"/>
+    <circle cx="1418" cy="96" r=".75" opacity=".8"/>
+    <circle cx="56" cy="212" r=".85" opacity=".82"/><circle cx="128" cy="236" r=".85" opacity=".8"/>
+    <circle cx="234" cy="228" r=".9" opacity=".82"/><circle cx="332" cy="242" r=".8" opacity=".78"/>
+    <circle cx="394" cy="222" r=".8" opacity=".8"/><circle cx="496" cy="238" r=".85" opacity=".78"/>
+    <circle cx="592" cy="230" r=".8" opacity=".76"/><circle cx="846" cy="232" r=".8" opacity=".78"/>
+    <circle cx="928" cy="224" r=".85" opacity=".8"/><circle cx="1068" cy="226" r=".9" opacity=".82"/>
+    <circle cx="1164" cy="240" r=".8" opacity=".78"/><circle cx="1246" cy="228" r=".85" opacity=".8"/>
+    <circle cx="1348" cy="218" r=".85" opacity=".82"/><circle cx="1414" cy="232" r=".8" opacity=".78"/>
+  </g>
+  <g class="star-layer" data-depth="0.75" fill="url(#star-grad-w)">
+    <polyline points="424,44 472,30 526,48 564,25" fill="none" stroke="url(#star-line-w)" stroke-width=".75"/>
+    <circle cx="424" cy="44" r="1.2"/><circle cx="472" cy="30" r="1.5"/><circle cx="526" cy="48" r="1.1"/><circle cx="564" cy="25" r="1.25"/>
+    <polyline points="878,36 930,22 982,42 1024,26" fill="none" stroke="url(#star-line-w)" stroke-width=".75"/>
+    <circle cx="878" cy="36" r="1.15"/><circle cx="930" cy="22" r="1.55"/><circle cx="982" cy="42" r="1.1"/><circle cx="1024" cy="26" r="1.25"/>
+    <circle cx="50" cy="79" r="1.1" opacity=".88"/><circle cx="118" cy="84" r="1.05" opacity=".86"/>
+    <circle cx="182" cy="56" r="1.2" opacity=".92"/><circle cx="222" cy="38" r="1.15" opacity=".9"/>
+    <circle cx="294" cy="48" r="1.15" opacity=".9"/><circle cx="356" cy="82" r="1.05" opacity=".86"/>
+    <circle cx="433" cy="76" r="1.0" opacity=".84"/><circle cx="614" cy="32" r="1.25" opacity=".95"/>
+    <circle cx="679" cy="39" r="1.2" opacity=".92"/><circle cx="776" cy="28" r="1.3" opacity=".95"/>
+    <circle cx="836" cy="46" r="1.05" opacity=".88"/><circle cx="990" cy="82" r="1.05" opacity=".84"/>
+    <circle cx="1094" cy="34" r="1.25" opacity=".94"/><circle cx="1175" cy="65" r="1.15" opacity=".88"/>
+    <circle cx="1234" cy="44" r="1.2" opacity=".92"/><circle cx="1296" cy="50" r="1.1" opacity=".88"/>
+    <circle cx="1352" cy="99" r="1.1" opacity=".86"/><circle cx="1396" cy="64" r="1.2" opacity=".9"/>
+    <circle cx="176" cy="188" r="1.1" opacity=".86"/><circle cx="312" cy="182" r="1.05" opacity=".84"/>
+    <circle cx="363" cy="151" r="1.1" opacity=".86"/><circle cx="468" cy="204" r="1.05" opacity=".82"/>
+    <circle cx="634" cy="212" r="1.0" opacity=".8"/><circle cx="858" cy="211" r="1.1" opacity=".84"/>
+    <circle cx="972" cy="184" r="1.05" opacity=".84"/><circle cx="1142" cy="198" r="1.1" opacity=".86"/>
+    <circle cx="1288" cy="189" r="1.15" opacity=".86"/><circle cx="1390" cy="176" r="1.05" opacity=".84"/>
+  </g>
+  <g class="star-layer" data-depth="1.2" fill="url(#star-grad-w)">
+    <polyline points="102,144 162,117 211,125 250,94 297,87" fill="none" stroke="url(#star-line-w)" stroke-width=".85"/>
+    <polyline points="250,94 268,50 326,34" fill="none" stroke="url(#star-line-w)" stroke-width=".75"/>
+    <circle cx="102" cy="144" r="1.35"/><circle cx="162" cy="117" r="1.95"/><circle cx="162" cy="117" r="6" fill="url(#star-glow-w)" opacity=".65"/>
+    <circle cx="211" cy="125" r="1.3"/><circle cx="250" cy="94" r="1.5"/><circle cx="297" cy="87" r="1.3"/>
+    <circle cx="268" cy="50" r="1.55"/><circle cx="326" cy="34" r="1.9"/><circle cx="326" cy="34" r="6.5" fill="url(#star-glow-w)" opacity=".85"/>
+    <polyline points="1080,160 1124,145 1172,150 1211,126 1264,88 1318,64" fill="none" stroke="url(#star-line-w)" stroke-width=".85"/>
+    <circle cx="1080" cy="160" r="1.3"/><circle cx="1124" cy="145" r="1.9"/><circle cx="1124" cy="145" r="5.5" fill="url(#star-glow-w)" opacity=".55"/>
+    <circle cx="1172" cy="150" r="1.3"/><circle cx="1211" cy="126" r="1.45"/><circle cx="1264" cy="88" r="1.6"/>
+    <circle cx="1318" cy="64" r="1.95"/><circle cx="1318" cy="64" r="6.5" fill="url(#star-glow-w)" opacity=".85"/>
+    <circle cx="62" cy="40" r="1.75"/><circle cx="62" cy="40" r="6" fill="url(#star-glow-w)" opacity=".8"/>
+    <circle cx="652" cy="20" r="1.7"/><circle cx="652" cy="20" r="6" fill="url(#star-glow-w)" opacity=".85"/>
+    <circle cx="792" cy="32" r="1.5"/><circle cx="1046" cy="82" r="1.35"/>
+    <circle cx="1384" cy="44" r="1.65"/><circle cx="1384" cy="44" r="5.8" fill="url(#star-glow-w)" opacity=".8"/>
+    <circle cx="288" cy="206" r="1.3"/><circle cx="1018" cy="196" r="1.3"/>
+  </g>
+</svg>
+<svg class="stars small" viewBox="0 0 390 208" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="star-grad-s" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="208">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1"/>
+      <stop offset="28%" stop-color="#E8F2FF" stop-opacity=".95"/>
+      <stop offset="58%" stop-color="#B0C8E2" stop-opacity=".66"/>
+      <stop offset="85%" stop-color="#86A1C0" stop-opacity=".36"/>
+      <stop offset="100%" stop-color="#6F8AA9" stop-opacity=".18"/>
+    </linearGradient>
+    <linearGradient id="star-line-s" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="208">
+      <stop offset="0%" stop-color="#E8F2FF" stop-opacity=".55"/>
+      <stop offset="48%" stop-color="#A8C2DE" stop-opacity=".35"/>
+      <stop offset="100%" stop-color="#6F8AA9" stop-opacity=".08"/>
+    </linearGradient>
+    <radialGradient id="star-glow-s">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity=".55"/>
+      <stop offset="45%" stop-color="#D8E9FA" stop-opacity=".18"/>
+      <stop offset="100%" stop-color="#D8E9FA" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <g class="star-layer" data-depth="0.35" fill="url(#star-grad-s)">
+    <circle cx="18" cy="22" r=".8" opacity=".88"/><circle cx="46" cy="14" r=".75" opacity=".84"/>
+    <circle cx="66" cy="18" r=".85" opacity=".9"/><circle cx="94" cy="16" r=".7" opacity=".84"/>
+    <circle cx="114" cy="28" r=".75" opacity=".84"/><circle cx="140" cy="14" r=".8" opacity=".88"/>
+    <circle cx="164" cy="14" r=".9" opacity=".92"/><circle cx="196" cy="16" r=".75" opacity=".86"/>
+    <circle cx="212" cy="26" r=".8" opacity=".86"/><circle cx="242" cy="14" r=".75" opacity=".86"/>
+    <circle cx="260" cy="18" r=".85" opacity=".9"/><circle cx="288" cy="16" r=".75" opacity=".84"/>
+    <circle cx="312" cy="24" r=".8" opacity=".86"/><circle cx="344" cy="15" r=".8" opacity=".88"/>
+    <circle cx="364" cy="18" r=".85" opacity=".9"/>
+    <circle cx="32" cy="126" r=".8" opacity=".78"/><circle cx="96" cy="108" r=".75" opacity=".76"/>
+    <circle cx="292" cy="96" r=".8" opacity=".8"/><circle cx="366" cy="116" r=".75" opacity=".78"/>
+    <circle cx="58" cy="176" r=".85" opacity=".82"/><circle cx="118" cy="186" r=".8" opacity=".78"/>
+    <circle cx="178" cy="182" r=".8" opacity=".76"/><circle cx="248" cy="184" r=".85" opacity=".8"/>
+    <circle cx="338" cy="180" r=".8" opacity=".8"/>
+  </g>
+  <g class="star-layer" data-depth="0.75" fill="url(#star-grad-s)">
+    <polyline points="148,34 186,20 228,36 258,24" fill="none" stroke="url(#star-line-s)" stroke-width=".75"/>
+    <circle cx="148" cy="34" r="1.1"/><circle cx="186" cy="20" r="1.45"/><circle cx="228" cy="36" r="1.05"/><circle cx="258" cy="24" r="1.2"/>
+    <circle cx="44" cy="40" r="1.15" opacity=".92"/><circle cx="117" cy="42" r="1.1" opacity=".9"/>
+    <circle cx="277" cy="57" r="1.1" opacity=".88"/><circle cx="332" cy="44" r="1.2" opacity=".92"/>
+    <circle cx="347" cy="87" r="1.05" opacity=".86"/><circle cx="47" cy="142" r="1.05" opacity=".84"/>
+    <circle cx="112" cy="164" r="1.0" opacity=".8"/><circle cx="284" cy="166" r="1.05" opacity=".82"/>
+  </g>
+  <g class="star-layer" data-depth="1.2" fill="url(#star-grad-s)">
+    <polyline points="8,96 36,76 62,80 86,56 106,32" fill="none" stroke="url(#star-line-s)" stroke-width=".8"/>
+    <circle cx="8" cy="96" r="1.3"/><circle cx="36" cy="76" r="1.85"/><circle cx="36" cy="76" r="5.5" fill="url(#star-glow-s)" opacity=".7"/>
+    <circle cx="62" cy="80" r="1.25"/><circle cx="86" cy="56" r="1.4"/><circle cx="106" cy="32" r="1.65"/><circle cx="106" cy="32" r="5.5" fill="url(#star-glow-s)" opacity=".85"/>
+    <polyline points="308,154 342,142 374,152" fill="none" stroke="url(#star-line-s)" stroke-width=".8"/>
+    <circle cx="308" cy="154" r="1.25"/><circle cx="342" cy="142" r="1.8"/><circle cx="374" cy="152" r="1.25"/>
+    <circle cx="302" cy="32" r="1.55"/><circle cx="302" cy="32" r="5.2" fill="url(#star-glow-s)" opacity=".8"/>
+    <circle cx="368" cy="60" r="1.4"/>
+  </g>
+</svg>
+<svg class="clouds wide" viewBox="0 0 1440 264" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="cloud-fade-w" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="264">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1"/>
+      <stop offset="62%" stop-color="#FFFFFF" stop-opacity=".92"/>
+      <stop offset="88%" stop-color="#FFFFFF" stop-opacity=".55"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity=".22"/>
+    </linearGradient>
+    <mask id="cloud-mask-w"><rect x="-30" y="-20" width="1500" height="304" fill="url(#cloud-fade-w)"/></mask>
+  </defs>
+  <g mask="url(#cloud-mask-w)">
+    <g class="sky-layer cloud-layer" data-depth="0.35"><g opacity="0.72"><polygon points="270,56.3 317.3,45.6 317.3,58" class="f3"/><polygon points="270,56.3 277,45 317.3,45.6" class="f2"/><polygon points="277,45 288.8,38.8 317.3,45.6" class="f2"/><polygon points="288.8,38.8 304.9,34.6 317.3,45.6" class="f1"/><polygon points="304.9,34.6 324.9,32.8 317.3,45.6" class="f1"/><polygon points="324.9,32.8 347.8,26.3 350,46" class="f2"/><polygon points="324.9,32.8 350,46 317.3,45.6" class="f2"/><polygon points="347.8,26.3 372.9,19.3 382.7,38.1" class="f1"/><polygon points="347.8,26.3 382.7,38.1 350,46" class="f1"/><polygon points="372.9,19.3 399,17.8 382.7,38.1" class="f1"/><polygon points="399,17.8 425.1,21.4 415.3,43.7" class="f2"/><polygon points="399,17.8 415.3,43.7 382.7,38.1" class="f2"/><polygon points="425.1,21.4 450.2,31.8 448,44.2" class="f2"/><polygon points="425.1,21.4 448,44.2 415.3,43.7" class="f2"/><polygon points="450.2,31.8 473.1,31.1 480.7,48.2" class="f3"/><polygon points="450.2,31.8 480.7,48.2 448,44.2" class="f3"/><polygon points="473.1,31.1 493.1,33.1 480.7,48.2" class="f2"/><polygon points="493.1,33.1 509.2,37.6 480.7,48.2" class="f3"/><polygon points="509.2,37.6 521,44.2 480.7,48.2" class="f3"/><polygon points="521,44.2 528,56.3 480.7,48.2" class="f4"/><polygon points="528,56.3 480.7,59.7 480.7,48.2" class="f4"/><polygon points="317.3,45.6 350,46 317.3,58" class="f3"/><polygon points="350,46 350,59.7 317.3,58" class="f3"/><polygon points="350,46 382.7,38.1 382.7,58" class="f3"/><polygon points="350,46 382.7,58 350,59.7" class="f4"/><polygon points="382.7,38.1 415.3,43.7 382.7,58" class="f3"/><polygon points="415.3,43.7 415.3,59.7 382.7,58" class="f4"/><polygon points="415.3,43.7 448,44.2 448,58" class="f4"/><polygon points="415.3,43.7 448,58 415.3,59.7" class="f4"/><polygon points="448,44.2 480.7,48.2 448,58" class="f4"/><polygon points="480.7,48.2 480.7,59.7 448,58" class="f5"/><polygon points="317.3,58 350,59.7 333.6,63.9" class="f4"/><polygon points="448,58 480.7,59.7 464.4,63.9" class="f5"/></g><g opacity="0.68"><polygon points="842,52.6 886.4,42.5 886.4,54" class="f2"/><polygon points="842,52.6 849.3,41.9 886.4,42.5" class="f2"/><polygon points="849.3,41.9 861.7,36.1 886.4,42.5" class="f2"/><polygon points="861.7,36.1 878.8,32 886.4,42.5" class="f1"/><polygon points="878.8,32 899.8,30.3 886.4,42.5" class="f2"/><polygon points="899.8,30.3 923.8,31.7 917,45.5" class="f1"/><polygon points="899.8,30.3 917,45.5 886.4,42.5" class="f2"/><polygon points="923.8,31.7 949.7,24.8 947.7,39.7" class="f2"/><polygon points="923.8,31.7 947.7,39.7 917,45.5" class="f2"/><polygon points="949.7,24.8 976.3,20.3 978.3,41.5" class="f1"/><polygon points="949.7,24.8 978.3,41.5 947.7,39.7" class="f2"/><polygon points="976.3,20.3 1002.2,21.8 1009,38.6" class="f1"/><polygon points="976.3,20.3 1009,38.6 978.3,41.5" class="f2"/><polygon points="1002.2,21.8 1026.2,29.1 1039.6,46.8" class="f2"/><polygon points="1002.2,21.8 1039.6,46.8 1009,38.6" class="f2"/><polygon points="1026.2,29.1 1047.2,34.8 1039.6,46.8" class="f2"/><polygon points="1047.2,34.8 1064.3,37.5 1039.6,46.8" class="f3"/><polygon points="1064.3,37.5 1076.7,42.6 1039.6,46.8" class="f3"/><polygon points="1076.7,42.6 1084,52.6 1039.6,46.8" class="f4"/><polygon points="1084,52.6 1039.6,55.4 1039.6,46.8" class="f5"/><polygon points="886.4,42.5 917,45.5 886.4,54" class="f3"/><polygon points="917,45.5 917,55.4 886.4,54" class="f4"/><polygon points="917,45.5 947.7,39.7 947.7,54" class="f3"/><polygon points="917,45.5 947.7,54 917,55.4" class="f3"/><polygon points="947.7,39.7 978.3,41.5 947.7,54" class="f3"/><polygon points="978.3,41.5 978.3,55.4 947.7,54" class="f4"/><polygon points="978.3,41.5 1009,38.6 1009,54" class="f3"/><polygon points="978.3,41.5 1009,54 978.3,55.4" class="f4"/><polygon points="1009,38.6 1039.6,46.8 1009,54" class="f3"/><polygon points="1039.6,46.8 1039.6,55.4 1009,54" class="f5"/><polygon points="886.4,54 917,55.4 901.7,59" class="f4"/><polygon points="1009,54 1039.6,55.4 1024.3,59" class="f5"/></g></g>
+    <g class="sky-layer cloud-layer" data-depth="0.75"><g opacity="0.84"><polygon points="1055,110.1 1098.6,97.9 1098.6,112" class="f3"/><polygon points="1055,110.1 1061.5,96.8 1098.6,97.9" class="f2"/><polygon points="1061.5,96.8 1072.3,89.7 1098.6,97.9" class="f1"/><polygon points="1072.3,89.7 1087.2,85.1 1098.6,97.9" class="f1"/><polygon points="1087.2,85.1 1105.6,83.7 1098.6,97.9" class="f1"/><polygon points="1105.6,83.7 1126.8,78.2 1128.8,99" class="f1"/><polygon points="1105.6,83.7 1128.8,99 1098.6,97.9" class="f2"/><polygon points="1126.8,78.2 1149.9,67.4 1158.9,88.8" class="f1"/><polygon points="1126.8,78.2 1158.9,88.8 1128.8,99" class="f2"/><polygon points="1149.9,67.4 1174,65.1 1158.9,88.8" class="f1"/><polygon points="1174,65.1 1198.1,70.5 1189.1,95.5" class="f1"/><polygon points="1174,65.1 1189.1,95.5 1158.9,88.8" class="f2"/><polygon points="1198.1,70.5 1221.2,75.6 1219.2,93.9" class="f2"/><polygon points="1198.1,70.5 1219.2,93.9 1189.1,95.5" class="f2"/><polygon points="1221.2,75.6 1242.4,75.7 1249.4,99" class="f2"/><polygon points="1221.2,75.6 1249.4,99 1219.2,93.9" class="f3"/><polygon points="1242.4,75.7 1260.8,80.1 1249.4,99" class="f2"/><polygon points="1260.8,80.1 1275.7,88 1249.4,99" class="f3"/><polygon points="1275.7,88 1286.5,96.7 1249.4,99" class="f3"/><polygon points="1286.5,96.7 1293,110.1 1249.4,99" class="f4"/><polygon points="1293,110.1 1249.4,113.9 1249.4,99" class="f4"/><polygon points="1098.6,97.9 1128.8,99 1098.6,112" class="f3"/><polygon points="1128.8,99 1128.8,113.9 1098.6,112" class="f3"/><polygon points="1128.8,99 1158.9,88.8 1158.9,112" class="f3"/><polygon points="1128.8,99 1158.9,112 1128.8,113.9" class="f3"/><polygon points="1158.9,88.8 1189.1,95.5 1158.9,112" class="f3"/><polygon points="1189.1,95.5 1189.1,113.9 1158.9,112" class="f4"/><polygon points="1189.1,95.5 1219.2,93.9 1219.2,112" class="f3"/><polygon points="1189.1,95.5 1219.2,112 1189.1,113.9" class="f4"/><polygon points="1219.2,93.9 1249.4,99 1219.2,112" class="f4"/><polygon points="1249.4,99 1249.4,113.9 1219.2,112" class="f5"/><polygon points="1098.6,112 1128.8,113.9 1113.7,118.7" class="f4"/><polygon points="1219.2,112 1249.4,113.9 1234.3,118.7" class="f5"/></g></g>
+    <g class="sky-layer cloud-layer" data-depth="1.2"><g opacity="0.94"><polygon points="-31.1,159 32.2,139.2 32.2,162" class="f3"/><polygon points="-31.1,159 -22.8,136.7 32.2,139.2" class="f2"/><polygon points="-22.8,136.7 -9.4,125.3 32.2,139.2" class="f2"/><polygon points="-9.4,125.3 8.9,118.1 32.2,139.2" class="f1"/><polygon points="8.9,118.1 31.5,116.3 32.2,139.2" class="f1"/><polygon points="31.5,116.3 57.8,97.2 71.6,136" class="f1"/><polygon points="31.5,116.3 71.6,136 32.2,139.2" class="f1"/><polygon points="57.8,97.2 87,88.6 71.6,136" class="f1"/><polygon points="87,88.6 118.2,90.5 111,125.5" class="f1"/><polygon points="87,88.6 111,125.5 71.6,136" class="f1"/><polygon points="118.2,90.5 150.4,104.9 150.4,140.9" class="f1"/><polygon points="118.2,90.5 150.4,140.9 111,125.5" class="f2"/><polygon points="150.4,104.9 182.7,99.8 189.9,131" class="f2"/><polygon points="150.4,104.9 189.9,131 150.4,140.9" class="f2"/><polygon points="182.7,99.8 213.9,104.7 229.3,143.2" class="f2"/><polygon points="182.7,99.8 229.3,143.2 189.9,131" class="f2"/><polygon points="213.9,104.7 243.1,121 229.3,143.2" class="f2"/><polygon points="243.1,121 269.4,122.1 268.7,142" class="f2"/><polygon points="243.1,121 268.7,142 229.3,143.2" class="f3"/><polygon points="269.4,122.1 292,124.8 268.7,142" class="f3"/><polygon points="292,124.8 310.3,131.3 268.7,142" class="f3"/><polygon points="310.3,131.3 323.7,140.8 268.7,142" class="f4"/><polygon points="323.7,140.8 332,159 268.7,142" class="f4"/><polygon points="332,159 268.7,162 268.7,142" class="f4"/><polygon points="32.2,139.2 71.6,136 32.2,162" class="f3"/><polygon points="71.6,136 71.6,165 32.2,162" class="f3"/><polygon points="71.6,136 111,125.5 111,162" class="f2"/><polygon points="71.6,136 111,162 71.6,165" class="f3"/><polygon points="111,125.5 150.4,140.9 111,162" class="f2"/><polygon points="150.4,140.9 150.4,165 111,162" class="f4"/><polygon points="150.4,140.9 189.9,131 189.9,162" class="f3"/><polygon points="150.4,140.9 189.9,162 150.4,165" class="f4"/><polygon points="189.9,131 229.3,143.2 189.9,162" class="f4"/><polygon points="229.3,143.2 229.3,165 189.9,162" class="f4"/><polygon points="229.3,143.2 268.7,142 268.7,162" class="f4"/><polygon points="229.3,143.2 268.7,162 229.3,165" class="f5"/><polygon points="32.2,162 71.6,165 51.9,170" class="f4"/><polygon points="229.3,165 268.7,162 249,170" class="f5"/></g><g opacity="0.92"><polygon points="1138,183.3 1199.9,167 1199.9,186" class="f3"/><polygon points="1138,183.3 1146.1,165.9 1199.9,167" class="f2"/><polygon points="1146.1,165.9 1159.2,156.8 1199.9,167" class="f2"/><polygon points="1159.2,156.8 1177.1,150.5 1199.9,167" class="f1"/><polygon points="1177.1,150.5 1199.2,147.9 1199.9,167" class="f1"/><polygon points="1199.2,147.9 1224.9,150.7 1238.4,170.6" class="f1"/><polygon points="1199.2,147.9 1238.4,170.6 1199.9,167" class="f2"/><polygon points="1224.9,150.7 1253.4,136.9 1238.4,170.6" class="f1"/><polygon points="1253.4,136.9 1284,130.5 1276.9,158.6" class="f1"/><polygon points="1253.4,136.9 1276.9,158.6 1238.4,170.6" class="f2"/><polygon points="1284,130.5 1315.5,132.9 1315.5,166.4" class="f2"/><polygon points="1284,130.5 1315.5,166.4 1276.9,158.6" class="f2"/><polygon points="1315.5,132.9 1347,124.8 1354,154.1" class="f2"/><polygon points="1315.5,132.9 1354,154.1 1315.5,166.4" class="f2"/><polygon points="1347,124.8 1377.5,118.1 1392.6,161.1" class="f2"/><polygon points="1347,124.8 1392.6,161.1 1354,154.1" class="f2"/><polygon points="1377.5,118.1 1406.1,121.3 1392.6,161.1" class="f1"/><polygon points="1406.1,121.3 1431.8,133.3 1431.1,159.4" class="f2"/><polygon points="1406.1,121.3 1431.1,159.4 1392.6,161.1" class="f2"/><polygon points="1431.8,133.3 1453.9,147.3 1431.1,159.4" class="f2"/><polygon points="1453.9,147.3 1471.7,153 1431.1,159.4" class="f3"/><polygon points="1471.7,153 1484.9,163 1431.1,159.4" class="f3"/><polygon points="1484.9,163 1493,183.3 1431.1,159.4" class="f4"/><polygon points="1493,183.3 1431.1,186 1431.1,159.4" class="f4"/><polygon points="1199.9,167 1238.4,170.6 1199.9,186" class="f2"/><polygon points="1238.4,170.6 1238.4,188.7 1199.9,186" class="f3"/><polygon points="1238.4,170.6 1276.9,158.6 1276.9,186" class="f3"/><polygon points="1238.4,170.6 1276.9,186 1238.4,188.7" class="f3"/><polygon points="1276.9,158.6 1315.5,166.4 1276.9,186" class="f3"/><polygon points="1315.5,166.4 1315.5,188.7 1276.9,186" class="f4"/><polygon points="1315.5,166.4 1354,154.1 1354,186" class="f3"/><polygon points="1315.5,166.4 1354,186 1315.5,188.7" class="f4"/><polygon points="1354,154.1 1392.6,161.1 1354,186" class="f4"/><polygon points="1392.6,161.1 1392.6,188.7 1354,186" class="f5"/><polygon points="1392.6,161.1 1431.1,159.4 1431.1,186" class="f4"/><polygon points="1392.6,161.1 1431.1,186 1392.6,188.7" class="f5"/><polygon points="1199.9,186 1238.4,188.7 1219.2,193.7" class="f4"/><polygon points="1392.6,188.7 1431.1,186 1411.8,193.7" class="f5"/></g></g>
+  </g>
+</svg>
+<svg class="clouds small" viewBox="0 0 390 208" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="cloud-fade-s" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="208">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1"/>
+      <stop offset="65%" stop-color="#FFFFFF" stop-opacity=".9"/>
+      <stop offset="90%" stop-color="#FFFFFF" stop-opacity=".5"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity=".2"/>
+    </linearGradient>
+    <mask id="cloud-mask-s"><rect x="-30" y="-20" width="450" height="248" fill="url(#cloud-fade-s)"/></mask>
+  </defs>
+  <g mask="url(#cloud-mask-s)">
+    <g class="sky-layer cloud-layer" data-depth="0.35"><g opacity="0.72"><polygon points="118,37 149,30.3 149,38" class="f3"/><polygon points="118,37 123.3,29.7 149,30.3" class="f2"/><polygon points="123.3,29.7 132.5,25.7 149,30.3" class="f1"/><polygon points="132.5,25.7 145.2,23 149,30.3" class="f1"/><polygon points="145.2,23 160.8,22.2 149,30.3" class="f1"/><polygon points="160.8,22.2 178.4,19.9 173,32.2" class="f2"/><polygon points="160.8,22.2 173,32.2 149,30.3" class="f2"/><polygon points="178.4,19.9 197,15.5 197,26.7" class="f1"/><polygon points="178.4,19.9 197,26.7 173,32.2" class="f2"/><polygon points="197,15.5 215.6,15.4 221,29.9" class="f1"/><polygon points="197,15.5 221,29.9 197,26.7" class="f2"/><polygon points="215.6,15.4 233.2,19.3 245,31.3" class="f2"/><polygon points="215.6,15.4 245,31.3 221,29.9" class="f2"/><polygon points="233.2,19.3 248.8,24.6 245,31.3" class="f2"/><polygon points="248.8,24.6 261.5,26.2 245,31.3" class="f3"/><polygon points="261.5,26.2 270.7,29.8 245,31.3" class="f4"/><polygon points="270.7,29.8 276,37 245,31.3" class="f4"/><polygon points="276,37 245,38 245,31.3" class="f4"/><polygon points="149,30.3 173,32.2 149,38" class="f3"/><polygon points="173,32.2 173,39 149,38" class="f3"/><polygon points="173,32.2 197,26.7 197,38" class="f3"/><polygon points="173,32.2 197,38 173,39" class="f4"/><polygon points="197,26.7 221,29.9 197,38" class="f3"/><polygon points="221,29.9 221,39 197,38" class="f4"/><polygon points="221,29.9 245,31.3 245,38" class="f4"/><polygon points="221,29.9 245,38 221,39" class="f4"/><polygon points="149,38 173,39 161,41.4" class="f4"/><polygon points="221,39 245,38 233,41.4" class="f5"/></g></g>
+    <g class="sky-layer cloud-layer" data-depth="0.75"><g opacity="0.9"><polygon points="-16,74.6 9.1,63.1 9.1,76" class="f2"/><polygon points="-16,74.6 -11.7,61.8 9.1,63.1" class="f2"/><polygon points="-11.7,61.8 -4.2,55 9.1,63.1" class="f1"/><polygon points="-4.2,55 6.1,50.8 9.1,63.1" class="f1"/><polygon points="6.1,50.8 18.7,50 9.1,63.1" class="f1"/><polygon points="18.7,50 32.9,49 28.5,67.3" class="f1"/><polygon points="18.7,50 28.5,67.3 9.1,63.1" class="f1"/><polygon points="32.9,49 48,43 48,59.5" class="f1"/><polygon points="32.9,49 48,59.5 28.5,67.3" class="f1"/><polygon points="48,43 63.1,44.1 67.5,64.8" class="f1"/><polygon points="48,43 67.5,64.8 48,59.5" class="f2"/><polygon points="63.1,44.1 77.3,52.3 86.9,66.5" class="f2"/><polygon points="63.1,44.1 86.9,66.5 67.5,64.8" class="f2"/><polygon points="77.3,52.3 89.9,57.1 86.9,66.5" class="f2"/><polygon points="89.9,57.1 100.2,59.8 86.9,66.5" class="f3"/><polygon points="100.2,59.8 107.7,64.8 86.9,66.5" class="f4"/><polygon points="107.7,64.8 112,74.6 86.9,66.5" class="f4"/><polygon points="112,74.6 86.9,76 86.9,66.5" class="f4"/><polygon points="9.1,63.1 28.5,67.3 9.1,76" class="f3"/><polygon points="28.5,67.3 28.5,77.4 9.1,76" class="f3"/><polygon points="28.5,67.3 48,59.5 48,76" class="f3"/><polygon points="28.5,67.3 48,76 28.5,77.4" class="f3"/><polygon points="48,59.5 67.5,64.8 48,76" class="f3"/><polygon points="67.5,64.8 67.5,77.4 48,76" class="f4"/><polygon points="67.5,64.8 86.9,66.5 86.9,76" class="f4"/><polygon points="67.5,64.8 86.9,76 67.5,77.4" class="f4"/><polygon points="9.1,76 28.5,77.4 18.8,80.8" class="f4"/><polygon points="67.5,77.4 86.9,76 77.2,80.8" class="f5"/></g></g>
+    <g class="sky-layer cloud-layer" data-depth="1.2"><g opacity="0.88"><polygon points="248,166.5 277,156.7 277,168" class="f2"/><polygon points="248,166.5 252.8,155.7 277,156.7" class="f2"/><polygon points="252.8,155.7 260.9,150 277,156.7" class="f2"/><polygon points="260.9,150 272,146.2 277,156.7" class="f1"/><polygon points="272,146.2 285.7,145.3 277,156.7" class="f2"/><polygon points="285.7,145.3 301.4,141.8 297,159.9" class="f1"/><polygon points="285.7,145.3 297,159.9 277,156.7" class="f2"/><polygon points="301.4,141.8 318.3,133.7 317,151" class="f1"/><polygon points="301.4,141.8 317,151 297,159.9" class="f2"/><polygon points="318.3,133.7 335.7,132.6 337,155" class="f1"/><polygon points="318.3,133.7 337,155 317,151" class="f1"/><polygon points="335.7,132.6 352.6,137.7 357,154.2" class="f1"/><polygon points="335.7,132.6 357,154.2 337,155" class="f2"/><polygon points="352.6,137.7 368.3,142.6 377,158.5" class="f3"/><polygon points="352.6,137.7 377,158.5 357,154.2" class="f3"/><polygon points="368.3,142.6 382,142.9 377,158.5" class="f3"/><polygon points="382,142.9 393.1,146.9 377,158.5" class="f3"/><polygon points="393.1,146.9 401.2,153.6 377,158.5" class="f3"/><polygon points="401.2,153.6 406,166.5 377,158.5" class="f4"/><polygon points="406,166.5 377,169.5 377,158.5" class="f4"/><polygon points="277,156.7 297,159.9 277,168" class="f3"/><polygon points="297,159.9 297,169.5 277,168" class="f3"/><polygon points="297,159.9 317,151 317,168" class="f3"/><polygon points="297,159.9 317,168 297,169.5" class="f4"/><polygon points="317,151 337,155 317,168" class="f3"/><polygon points="337,155 337,169.5 317,168" class="f3"/><polygon points="337,155 357,154.2 357,168" class="f3"/><polygon points="337,155 357,168 337,169.5" class="f4"/><polygon points="357,154.2 377,158.5 357,168" class="f3"/><polygon points="377,158.5 377,169.5 357,168" class="f5"/><polygon points="277,168 297,169.5 287,173.3" class="f4"/><polygon points="357,168 377,169.5 367,173.3" class="f5"/></g></g>
+  </g>
+</svg>
+
+</div>
+<div class="head-inner">
+  <div class="mast">
+    <a class="brand" href="/"><img class="brand-logo" src="/favicon.svg" alt="" aria-hidden="true">Kevin Hu&#39;s Blog</a>
+    <i class="tagline">A Hungry Fool</i>
+  </div>
+  <button type="button" class="nav-button" aria-expanded="false" aria-controls="site-nav" aria-label="Navigation">☰</button>
+  <nav id="site-nav" aria-label="Navigation">
+    <a href="/">Writing</a>
+    <a href="/About/">About</a>
+    <a href="https://kevinhu.me/">中文</a>
+    <div class="theme-toggle" role="radiogroup" aria-label="Appearance">
+      <span class="toggle-thumb" aria-hidden="true"></span>
+      <button type="button" class="theme-opt" role="radio" data-mode="light" aria-checked="false" aria-label="Light" title="Light">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4.1" fill="currentColor" stroke="none"/>
+          <path d="M12 2.6v2.2m0 14.4v2.2M2.6 12h2.2m14.4 0h2.2M5.4 5.4l1.55 1.55m10.1 10.1L18.6 18.6M5.4 18.6l1.55-1.55m10.1-10.1L18.6 5.4"/>
+        </svg>
+      </button>
+      <button type="button" class="theme-opt" role="radio" data-mode="system" aria-checked="false" aria-label="Use system setting" title="Use system setting">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-width="1.85"/>
+          <path d="M12 4.5a7.5 7.5 0 0 1 0 15Z" fill="currentColor"/>
+        </svg>
+      </button>
+      <button type="button" class="theme-opt" role="radio" data-mode="dark" aria-checked="false" aria-label="Dark" title="Dark">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M19.8 14.5A8.2 8.2 0 0 1 9.5 4.2a8.4 8.4 0 1 0 10.3 10.3Z"/>
+        </svg>
+      </button>
+    </div>
+    <button type="button" class="menu-index" data-browse>Browse posts</button>
+  </nav>
+</div></header></div>
+
+  
+  <div class="feed-layout">
+    <main><button type="button" class="index-trigger" data-browse>Browse posts</button><article class="feed-post" id="article">
+  <div class="meta">
+    <span class="cat"><a href="/categories/AI/">AI</a></span>
+    <time datetime="2026-12-20T08:00:00.000Z">Dec 20, 2026</time>
+  </div>
+  <h1 class="post-title">How I Teach AI to Write Chinese Calligraphy</h1>
+  <div class="excerpt post-body"><h2 id="From-An-Old-Hobby"><a href="#From-An-Old-Hobby" class="headerlink" title="From An Old Hobby"></a>From An Old Hobby</h2><p>I practiced Chinese calligraphy when I was very young and gave it up after a while. Still, it stuck with me every time I picked up a pen. It also taught me to appreciate the art. Earlier this year, when the whole internet was buzzing about what large language models could do, I decided to give them a calligraphy challenge and see just how “intelligent” they were.</p>
+<p>The idea was simple. If I gave AI a piece of calligraphy, could it reproduce the shapes and write them in the right stroke order? The results quickly showed me where even the best models I tried struggled. The gap between what they could do and what I had in mind gave me something to work on.</p>
+<p>My original goal was to generate authentic-looking calligraphy animations. The video models I tried often revealed a whole character from the top down. Sometimes they showed the wrong characters altogether. When they tried to imitate brushwork, the individual strokes often came out wrong. I still ran into these problems after I narrowed the task to a single character.</p>
+<p><img src="/images/teaching-ai-chinese-calligraphy/early-video-model.png" alt="A frame from an early AI-generated calligraphy video showing a brush touching paper."></p>
+<p>That gave me a place to start.</p>
+<p>I haven’t achieved my holy grail yet. I did build a website where you can type in a poem and watch it being written in different fonts. I built the project through more than 100 conversations with coding assistants in Codex and Google Antigravity, without writing a single line of code by hand.</p>
+<span id="more"></span>
+
+<h2 id="Getting-the-strokes-in-order"><a href="#Getting-the-strokes-in-order" class="headerlink" title="Getting the strokes in order"></a>Getting the strokes in order</h2><p>The first attempt was pretty bad. Watching it, I got the impression that somebody had put a mask over a finished piece of calligraphy and was gradually filling it in. It was painting a picture of somebody’s writing. Even the stroke order was wrong.</p>
+<p>I tried all sorts of prompts, with little success. Most of the results either revealed the character as a single shape or got the stroke order wrong.</p>
+<p>So I asked AI to go dig through the literature and see how other people had approached this problem.</p>
+<p>I almost gave up before I found this decade-old gem. <a href="https://github.com/skishore/makemeahanzi">Make Me a Hanzi</a>, which I used through <a href="https://github.com/chanind/hanzi-writer-data">Hanzi Writer Data</a>, had already broken thousands of Chinese characters down into individual strokes. For each stroke, I had its outline, an approximate centerline, and its place in the writing order.</p>
+<p>That was the first breakthrough. I could finally watch the strokes come out one by one in a fairly rigid regular script, or kaishu (楷书).</p>
+<p>With that in place, the next thing I wanted to try was changing the font.</p>
+<h2 id="Morphing-the-Shape"><a href="#Morphing-the-Shape" class="headerlink" title="Morphing the Shape"></a>Morphing the Shape</h2><p>Now that I had a reference character, its stroke order, and a working animation, how could I adapt it to different styles or fonts?</p>
+<p>I started with fonts because they already gave me the shapes I was aiming for. I just needed to adapt the writing to those shapes. My first idea was to take the reference strokes from Make Me a Hanzi, warp them to fit the target font, then replay them in the original order.</p>
+<p>But problems quickly emerged.</p>
+<p>Take a look at 目, the character for “eye.” There are two short horizontal strokes inside the box. Look at where they meet the left side.</p>
+<p>When you write 目, the very first stroke is the vertical line on the left. By the time you lift your brush, how much of those two little horizontal lines should you be able to see?</p>
+<p>None.</p>
+<p>If you’re starting with a finished 目, though, all you see at each of those joints is one continuous patch of black ink. Here’s the kind of trouble I ran into when I tried to stretch the strokes from one font to fit another. Let the vertical stroke pick up a little ink from each of its neighbors, and the first thing the computer writes is a line with two little teeth sticking out of it.</p>
+<p>Give too much of that ink to the horizontal strokes instead, and you bite chunks out of the vertical one. Either way, once all the strokes are in place, the evidence disappears.</p>
+<p><img src="/images/teaching-ai-chinese-calligraphy/mu-stroke-ownership.png" alt="The first stroke of 目 picks up a large orange spur and a detached orange fragment. In the finished character, the same orange patches sit inside the two middle strokes."></p>
+<p><em>In this outline-only rerun with a Slender Gold script font, the first stroke picks up a big spur from the lower bar and a stray fleck from the upper one. The orange marks the same ink on both sides. By the time all five strokes are down, the misplaced ink blends into the inner bars.</em></p>
+<p>AI suggested a fairly straightforward way to measure how well the fitting worked. Lay the result over the character in the target font and measure how much of the ink overlaps. I also asked it to keep the edges of each stroke smooth.</p>
+<p>Then it was just one new problem after another. Turn up the smoothing and the little teeth might go away, but a crisp corner somewhere else would turn into a round one. Turn it down and the jagged edges came back. Sometimes even extreme smoothing couldn’t get rid of a piece of the wrong stroke.</p>
+<p><img src="/images/teaching-ai-chinese-calligraphy/yue-silhouette-comparison.png" alt="Two renditions of 月 with a measured silhouette overlap of 87.0%."></p>
+<p>The fitting score looked almost perfect, but the writing sequence still looked gnarly. The resulting stroke looked nothing like something I’d write with a brush, which defeated the whole purpose.</p>
+<p>I was pretty close to giving up again.</p>
+<h2 id="What-if-I-Shape-From-the-Bones"><a href="#What-if-I-Shape-From-the-Bones" class="headerlink" title="What if I Shape From the Bones?"></a>What if I Shape From the Bones?</h2><p>It occurred to me that I was spending an awful lot of effort trying to get the outside of a brushstroke right. What I really wanted to know was where the brush went.</p>
+<p>When I was learning calligraphy as a kid, we often talked about giving a character “bones.” Before the brush even touches the paper, you picture the structure of the character and where its strokes will go.</p>
+<p>Just when I was stuck, I thought of trying something different. What if I started with the bones? I could figure out where they went, then use them to guide the brush. That would give me more control over each stroke’s shape and where to smooth it.</p>
+<p>I reused the morphing algorithm to align the reference strokes with the target font. From each warped stroke, I estimated a smooth centerline, or “bone,” and worked outward from it to estimate the stroke’s width. The resulting ribbons help decide which stroke should reveal each bit of the font’s ink. At a crossing, two strokes can share some of that ink.</p>
+<p>To estimate the width of a horizontal stroke, the engine measures how far nearby pixels in that stroke’s warped layer lie from the bone, perpendicular to its direction. It sorts those distances and uses the 90th percentile as an estimate of the local <strong>half-width</strong>. A few stray pixels can lie much farther out without setting the width of the whole stroke. The engine then smooths the width estimates along the stroke. What started as an AI generation problem had become an image alignment and geometry problem.</p>
+<p>There’s a fair amount of computer vision code behind <a href="https://github.com/hxy9243/calligraphy/blob/ea6d497bc9534bb7f3e48f067d919c55731edbab/calligraphy/font_fitting.py">the version I ended up with</a>. The part that helped me understand how it works was imagining what happens at the center of 十, the character for ten.</p>
+<p><img src="/images/teaching-ai-chinese-calligraphy/bone-alignment.png" alt="The writing guide for 十 shows two separate strokes. The MasaFont target shows one merged silhouette. The fitted horizontal lies over the target, with dashes marking its old edge."></p>
+<p><em>The guide starts with two separate strokes. After aligning it to the target font, I can still inspect the horizontal by itself. The dashed outline shows where it was before the local warp.</em></p>
+<p><img src="/images/teaching-ai-chinese-calligraphy/bone-ribbon.png" alt="Dots mark the center of short sections along the warped horizontal stroke. The lower panel shows the smoothed centerline and the ribbon drawn around it."></p>
+<p><em>Each dot marks the center of one section of the fitted stroke. Smoothing those dots gives me the bone. Measuring sideways from it gives me the ribbon that guides where the ink goes.</em></p>
+<h2 id="Still-Not-Perfect"><a href="#Still-Not-Perfect" class="headerlink" title="Still Not Perfect"></a>Still Not Perfect</h2><p>Of all the versions I tried, this was the first one that came close to what I’d pictured. I liked watching it write.</p>
+<p>I still sometimes spot problems. One early example was 風, the character for “wind.”</p>
+<p>In that animation, the brush stopped laying down ink a quarter of the way through the second stroke. For the next half of the time allotted to that stroke, nothing happened. Pieces of the missing middle turned up later, as the computer wrote other strokes.</p>
+<p>The regression test checks a single spot in the glyph at pixel (249, 210). With only the second stroke drawn in full, that pixel had less than 10% opacity before the fix. The test requires more than 90% opacity after the fix.</p>
+<p><img src="/images/teaching-ai-chinese-calligraphy/wind-regression.png" alt="Before the fix, stroke two of 風 stalls between 25% and 75% and jumps to the foot, leaving a gap at the circled pixel. After the fix, it travels down the right edge and covers the pixel. The final glyphs match."></p>
+<p><em>Look at the 75% column. Before the fix, the ink is still only at the top. After the fix, the stroke has almost reached the bottom. The circles mark the pixel checked by the test. Both versions finish with the same image.</em></p>
+<h2 id="Building-on-the-website"><a href="#Building-on-the-website" class="headerlink" title="Building on the website"></a>Building on the website</h2><p>One thing I find pretty neat about this approach is that the program can fit a character to a new font without calling an AI model. Once I’ve fitted a character to a particular font, I can save the result and reuse it. That also means I can host the site on a CPU-only machine without access to an AI model.</p>
+<p>Building <a href="https://calligraphy.kevinhu.me/">the website</a> was the easiest part of the project. You can type in a poem, watch the computer write it, and share the result as a video or a link. You can also write a short greeting to send to a friend.</p>
+<p>I also turned the red seal into a QR code. It links to the video’s share page by default, and you can give it your own link.</p>
+<p>I built most of the website with just a few prompts, then made lots of small adjustments. Please try it out and let me know what you think!</p>
+<h2 id="Closing-Thoughts"><a href="#Closing-Thoughts" class="headerlink" title="Closing Thoughts"></a>Closing Thoughts</h2><p>This was my first step toward teaching AI to write calligraphy. And I think this is going to be what software development is going to be like in the future: AI is great at following instructions, finding patterns, and turning ideas into demos. We observe and provide feedback, and AI handles the underlying details and implementation.</p>
+<p>There’s still a lot of intuition in writing calligraphy that I find hard to capture in instructions. There’s still a long way to go before it can write as freely as a person. In more sophisticated calligraphy, the size and position of each character and the spaces between them all vary. Even within a single piece, the same character can be written in completely different ways. Those nuances are still beyond what my system can handle.</p>
+<p>Spotting those gaps is how we can keep improving what AI helps us build. I think of that ability as “taste.” It comes from repeated practice and can be hard to put into words or prompts. And this is where we can guide AI by closing these gaps.</p>
+<p>It took many tries to get a result I liked. Along the way, AI taught me quite a few things about calligraphy, computer-generated graphics, web design, and how to research and evaluate ideas. It also helped me understand and appreciate the art.</p>
+<p>I have no doubt AI will broaden our horizons and help us notice problems we hadn’t thought to ask about.</p>
+<p><img src="/images/teaching-ai-chinese-calligraphy/spring-couplets.gif" alt="An animated spring-couplet design with calligraphy framing a red doorway."></p>
+<h2 id="Links"><a href="#Links" class="headerlink" title="Links"></a>Links</h2><ul>
+<li>Project source code: https:&#x2F;&#x2F;github.com&#x2F;hxy9243&#x2F;calligraphy</li>
+<li>Live website: https:&#x2F;&#x2F;calligraphy.kevinhu.me&#x2F;</li>
+<li>Make-Me-A-Hanzi: https:&#x2F;&#x2F;github.com&#x2F;skishore&#x2F;makemeahanzi</li>
+</ul>
+</div>
+  
+  
+    <div class="post-tags"><a href="/tags/AI/">AI</a><a href="/tags/programming/">programming</a><a href="/tags/calligraphy/">calligraphy</a></div>
+    <nav class="post-links">
+      
+      <a rel="next" href="/2026/07/26/will-ai-bring-power-to-the-people/">Older · Will AI Bring Power to the People?</a>
+    </nav>
+  
+</article>
+
+</main>
+    <aside class="margin-index" aria-label="Browse posts"><form class="find-post" role="search" method="get" action="https://www.google.com/search">
+  <input type="hidden" name="sitesearch" value="https://blog.kevinhu.me">
+  <input type="search" name="q" required aria-label="Search posts" placeholder="Search posts">
+  <button aria-label="Search posts"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="5.5"/><path d="m12 12 5 5"/></svg></button>
+</form>
+
+
+
+<section class="sidebar-card tags-box"><details class="tag-dir" open><summary>Tags</summary>
+  <div class="tag-cloud"><a href="/tags/AI/" class="cloud-tag" data-tier="4" style="font-size:18.50px" title="AI (12)">AI</a><a href="/tags/BookReview/" class="cloud-tag" data-tier="3" style="font-size:14.30px" title="BookReview (6)">BookReview</a><a href="/tags/C-C/" class="cloud-tag" data-tier="1" style="font-size:11.50px" title="C/C++ (2)">C/C++</a><a href="/tags/Cassandra/" class="cloud-tag" data-tier="1" style="font-size:12.20px" title="Cassandra (3)">Cassandra</a><a href="/tags/Channel/" class="cloud-tag" data-tier="1" style="font-size:11.50px" title="Channel (2)">Channel</a><a href="/tags/ChatGPT/" class="cloud-tag" data-tier="1" style="font-size:12.20px" title="ChatGPT (3)">ChatGPT</a><a href="/tags/Database/" class="cloud-tag" data-tier="2" style="font-size:12.90px" title="Database (4)">Database</a><a href="/tags/DistributedSystems/" class="cloud-tag" data-tier="2" style="font-size:13.60px" title="DistributedSystems (5)">DistributedSystems</a><a href="/tags/Golang/" class="cloud-tag" data-tier="2" style="font-size:12.90px" title="Golang (4)">Golang</a><a href="/tags/Learning/" class="cloud-tag" data-tier="4" style="font-size:17.80px" title="Learning (11)">Learning</a><a href="/tags/Linux/" class="cloud-tag" data-tier="1" style="font-size:12.20px" title="Linux (3)">Linux</a><a href="/tags/LLM/" class="cloud-tag" data-tier="1" style="font-size:12.20px" title="LLM (3)">LLM</a><a href="/tags/NLP/" class="cloud-tag" data-tier="1" style="font-size:12.20px" title="NLP (3)">NLP</a><a href="/tags/NoSQL/" class="cloud-tag" data-tier="1" style="font-size:12.20px" title="NoSQL (3)">NoSQL</a><a href="/tags/PaperReading/" class="cloud-tag" data-tier="4" style="font-size:16.40px" title="PaperReading (9)">PaperReading</a><a href="/tags/programming/" class="cloud-tag" data-tier="2" style="font-size:12.90px" title="programming (4)">programming</a><a href="/tags/Programming/" class="cloud-tag" data-tier="1" style="font-size:12.20px" title="Programming (3)">Programming</a><a href="/tags/Python/" class="cloud-tag" data-tier="1" style="font-size:12.20px" title="Python (3)">Python</a><a href="/tags/Reading/" class="cloud-tag" data-tier="3" style="font-size:15.70px" title="Reading (8)">Reading</a><a href="/tags/Technology/" class="cloud-tag" data-tier="1" style="font-size:12.20px" title="Technology (3)">Technology</a></div>
+</details></section>
+
+
+<section class="sidebar-card topics-box"><div class="card-inside">
+  <h3>Categories</h3>
+  <div class="topic-list"><a href="/categories/AI/">AI</a><a href="/categories/Reading/">Reading</a><a href="/categories/PaperReading/">PaperReading</a><a href="/categories/Programming/">Programming</a></div>
+  <details><summary>More categories</summary>
+    <div class="topic-list"><a href="/categories/Algorithm/">Algorithm</a><a href="/categories/BookReview/">BookReview</a><a href="/categories/Coding/">Coding</a><a href="/categories/ComputerSystem/">ComputerSystem</a><a href="/categories/Golang/ComputerSystem/">ComputerSystem</a><a href="/categories/Golang/">Golang</a><a href="/categories/Learning/">Learning</a><a href="/categories/Paper/">Paper</a><a href="/categories/ProgrammingLanguage/">ProgrammingLanguage</a><a href="/categories/AI/Social-Commentary/">Social Commentary</a><a href="/categories/AI/Software-Engineering/">Software Engineering</a><a href="/categories/Tech/">Tech</a></div>
+  </details>
+</div></section>
+
+<section class="sidebar-card archive-box"><h3><a href="/archives/">Archives</a></h3>
+<div class="years">
+
+  
+  <details><summary>2026</summary><div class="month-list">
+    <a href="/archives/2026/12/">December</a><a href="/archives/2026/07/">July</a><a href="/archives/2026/03/">March</a><a href="/archives/2026/02/">February</a>
+  </div></details>
+
+  
+  <details><summary>2025</summary><div class="month-list">
+    <a href="/archives/2025/10/">October</a><a href="/archives/2025/08/">August</a><a href="/archives/2025/06/">June</a>
+  </div></details>
+
+  
+  <details><summary>2024</summary><div class="month-list">
+    <a href="/archives/2024/02/">February</a>
+  </div></details>
+
+  <details class="older"><summary>Earlier years</summary>
+  <details><summary>2023</summary><div class="month-list">
+    <a href="/archives/2023/09/">September</a><a href="/archives/2023/07/">July</a><a href="/archives/2023/06/">June</a>
+  </div></details>
+
+  
+  <details><summary>2022</summary><div class="month-list">
+    <a href="/archives/2022/09/">September</a>
+  </div></details>
+
+  
+  <details><summary>2021</summary><div class="month-list">
+    <a href="/archives/2021/09/">September</a><a href="/archives/2021/08/">August</a><a href="/archives/2021/05/">May</a><a href="/archives/2021/04/">April</a>
+  </div></details>
+
+  
+  <details><summary>2020</summary><div class="month-list">
+    <a href="/archives/2020/11/">November</a><a href="/archives/2020/07/">July</a><a href="/archives/2020/04/">April</a><a href="/archives/2020/01/">January</a>
+  </div></details>
+
+  
+  <details><summary>2019</summary><div class="month-list">
+    <a href="/archives/2019/11/">November</a><a href="/archives/2019/09/">September</a><a href="/archives/2019/08/">August</a><a href="/archives/2019/05/">May</a><a href="/archives/2019/04/">April</a><a href="/archives/2019/03/">March</a><a href="/archives/2019/02/">February</a><a href="/archives/2019/01/">January</a>
+  </div></details>
+
+  
+  <details><summary>2018</summary><div class="month-list">
+    <a href="/archives/2018/10/">October</a><a href="/archives/2018/09/">September</a><a href="/archives/2018/07/">July</a><a href="/archives/2018/05/">May</a>
+  </div></details>
+
+  
+  <details><summary>2017</summary><div class="month-list">
+    <a href="/archives/2017/06/">June</a><a href="/archives/2017/03/">March</a><a href="/archives/2017/01/">January</a>
+  </div></details>
+
+  
+  <details><summary>2016</summary><div class="month-list">
+    <a href="/archives/2016/11/">November</a><a href="/archives/2016/09/">September</a><a href="/archives/2016/08/">August</a><a href="/archives/2016/05/">May</a><a href="/archives/2016/02/">February</a>
+  </div></details>
+
+  
+  <details><summary>2015</summary><div class="month-list">
+    <a href="/archives/2015/12/">December</a><a href="/archives/2015/11/">November</a><a href="/archives/2015/10/">October</a><a href="/archives/2015/04/">April</a><a href="/archives/2015/03/">March</a><a href="/archives/2015/01/">January</a>
+  </div></details>
+
+</details>
+</div></section>
+<div class="sidebar-card horizon-box" aria-hidden="true"><svg class="horizon" viewBox="0 0 240 70" preserveAspectRatio="none" aria-hidden="true"><path fill="#82A9C6" d="M0 0h240v70H0z"/><path fill="#9DB4C2" d="M0 23h240v47H0z"/><path fill="#B1C5CB" d="M0 39h240v31H0z"/><path fill="#8F8AA0" d="m0 50 82-3 63 3 95-1v21H0z"/><path fill="#52688B" d="M0 56h240v14H0z"/><path fill="#1B2131" d="m0 60 69 1 57-3 49-4 65 1v15H0z"/><path fill="#8C2C29" d="M163 53v-9l9-6 9 6v9z"/><path fill="#CAB5AA" d="m171 38 9 5 17 1-10-6z"/><path fill="#313544" d="M180 44h16v10h-16z"/></svg>
+</div>
+</aside>
+  </div>
+  <dialog class="index-dialog" aria-labelledby="browse-title">
+    <header><h2 id="browse-title">Browse posts</h2><button type="button" class="close-index" aria-label="Close">×</button></header>
+    <form class="find-post" role="search" method="get" action="https://www.google.com/search">
+  <input type="hidden" name="sitesearch" value="https://blog.kevinhu.me">
+  <input type="search" name="q" required aria-label="Search posts" placeholder="Search posts">
+  <button aria-label="Search posts"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="5.5"/><path d="m12 12 5 5"/></svg></button>
+</form>
+
+
+
+<section class="sidebar-card tags-box"><details class="tag-dir" open><summary>Tags</summary>
+  <div class="tag-cloud"><a href="/tags/AI/" class="cloud-tag" data-tier="4" style="font-size:18.50px" title="AI (12)">AI</a><a href="/tags/BookReview/" class="cloud-tag" data-tier="3" style="font-size:14.30px" title="BookReview (6)">BookReview</a><a href="/tags/C-C/" class="cloud-tag" data-tier="1" style="font-size:11.50px" title="C/C++ (2)">C/C++</a><a href="/tags/Cassandra/" class="cloud-tag" data-tier="1" style="font-size:12.20px" title="Cassandra (3)">Cassandra</a><a href="/tags/Channel/" class="cloud-tag" data-tier="1" style="font-size:11.50px" title="Channel (2)">Channel</a><a href="/tags/ChatGPT/" class="cloud-tag" data-tier="1" style="font-size:12.20px" title="ChatGPT (3)">ChatGPT</a><a href="/tags/Database/" class="cloud-tag" data-tier="2" style="font-size:12.90px" title="Database (4)">Database</a><a href="/tags/DistributedSystems/" class="cloud-tag" data-tier="2" style="font-size:13.60px" title="DistributedSystems (5)">DistributedSystems</a><a href="/tags/Golang/" class="cloud-tag" data-tier="2" style="font-size:12.90px" title="Golang (4)">Golang</a><a href="/tags/Learning/" class="cloud-tag" data-tier="4" style="font-size:17.80px" title="Learning (11)">Learning</a><a href="/tags/Linux/" class="cloud-tag" data-tier="1" style="font-size:12.20px" title="Linux (3)">Linux</a><a href="/tags/LLM/" class="cloud-tag" data-tier="1" style="font-size:12.20px" title="LLM (3)">LLM</a><a href="/tags/NLP/" class="cloud-tag" data-tier="1" style="font-size:12.20px" title="NLP (3)">NLP</a><a href="/tags/NoSQL/" class="cloud-tag" data-tier="1" style="font-size:12.20px" title="NoSQL (3)">NoSQL</a><a href="/tags/PaperReading/" class="cloud-tag" data-tier="4" style="font-size:16.40px" title="PaperReading (9)">PaperReading</a><a href="/tags/programming/" class="cloud-tag" data-tier="2" style="font-size:12.90px" title="programming (4)">programming</a><a href="/tags/Programming/" class="cloud-tag" data-tier="1" style="font-size:12.20px" title="Programming (3)">Programming</a><a href="/tags/Python/" class="cloud-tag" data-tier="1" style="font-size:12.20px" title="Python (3)">Python</a><a href="/tags/Reading/" class="cloud-tag" data-tier="3" style="font-size:15.70px" title="Reading (8)">Reading</a><a href="/tags/Technology/" class="cloud-tag" data-tier="1" style="font-size:12.20px" title="Technology (3)">Technology</a></div>
+</details></section>
+
+
+<section class="sidebar-card topics-box"><div class="card-inside">
+  <h3>Categories</h3>
+  <div class="topic-list"><a href="/categories/AI/">AI</a><a href="/categories/Reading/">Reading</a><a href="/categories/PaperReading/">PaperReading</a><a href="/categories/Programming/">Programming</a></div>
+  <details><summary>More categories</summary>
+    <div class="topic-list"><a href="/categories/Algorithm/">Algorithm</a><a href="/categories/BookReview/">BookReview</a><a href="/categories/Coding/">Coding</a><a href="/categories/ComputerSystem/">ComputerSystem</a><a href="/categories/Golang/ComputerSystem/">ComputerSystem</a><a href="/categories/Golang/">Golang</a><a href="/categories/Learning/">Learning</a><a href="/categories/Paper/">Paper</a><a href="/categories/ProgrammingLanguage/">ProgrammingLanguage</a><a href="/categories/AI/Social-Commentary/">Social Commentary</a><a href="/categories/AI/Software-Engineering/">Software Engineering</a><a href="/categories/Tech/">Tech</a></div>
+  </details>
+</div></section>
+
+<section class="sidebar-card archive-box"><h3><a href="/archives/">Archives</a></h3>
+<div class="years">
+
+  
+  <details><summary>2026</summary><div class="month-list">
+    <a href="/archives/2026/12/">December</a><a href="/archives/2026/07/">July</a><a href="/archives/2026/03/">March</a><a href="/archives/2026/02/">February</a>
+  </div></details>
+
+  
+  <details><summary>2025</summary><div class="month-list">
+    <a href="/archives/2025/10/">October</a><a href="/archives/2025/08/">August</a><a href="/archives/2025/06/">June</a>
+  </div></details>
+
+  
+  <details><summary>2024</summary><div class="month-list">
+    <a href="/archives/2024/02/">February</a>
+  </div></details>
+
+  <details class="older"><summary>Earlier years</summary>
+  <details><summary>2023</summary><div class="month-list">
+    <a href="/archives/2023/09/">September</a><a href="/archives/2023/07/">July</a><a href="/archives/2023/06/">June</a>
+  </div></details>
+
+  
+  <details><summary>2022</summary><div class="month-list">
+    <a href="/archives/2022/09/">September</a>
+  </div></details>
+
+  
+  <details><summary>2021</summary><div class="month-list">
+    <a href="/archives/2021/09/">September</a><a href="/archives/2021/08/">August</a><a href="/archives/2021/05/">May</a><a href="/archives/2021/04/">April</a>
+  </div></details>
+
+  
+  <details><summary>2020</summary><div class="month-list">
+    <a href="/archives/2020/11/">November</a><a href="/archives/2020/07/">July</a><a href="/archives/2020/04/">April</a><a href="/archives/2020/01/">January</a>
+  </div></details>
+
+  
+  <details><summary>2019</summary><div class="month-list">
+    <a href="/archives/2019/11/">November</a><a href="/archives/2019/09/">September</a><a href="/archives/2019/08/">August</a><a href="/archives/2019/05/">May</a><a href="/archives/2019/04/">April</a><a href="/archives/2019/03/">March</a><a href="/archives/2019/02/">February</a><a href="/archives/2019/01/">January</a>
+  </div></details>
+
+  
+  <details><summary>2018</summary><div class="month-list">
+    <a href="/archives/2018/10/">October</a><a href="/archives/2018/09/">September</a><a href="/archives/2018/07/">July</a><a href="/archives/2018/05/">May</a>
+  </div></details>
+
+  
+  <details><summary>2017</summary><div class="month-list">
+    <a href="/archives/2017/06/">June</a><a href="/archives/2017/03/">March</a><a href="/archives/2017/01/">January</a>
+  </div></details>
+
+  
+  <details><summary>2016</summary><div class="month-list">
+    <a href="/archives/2016/11/">November</a><a href="/archives/2016/09/">September</a><a href="/archives/2016/08/">August</a><a href="/archives/2016/05/">May</a><a href="/archives/2016/02/">February</a>
+  </div></details>
+
+  
+  <details><summary>2015</summary><div class="month-list">
+    <a href="/archives/2015/12/">December</a><a href="/archives/2015/11/">November</a><a href="/archives/2015/10/">October</a><a href="/archives/2015/04/">April</a><a href="/archives/2015/03/">March</a><a href="/archives/2015/01/">January</a>
+  </div></details>
+
+</details>
+</div></section>
+<div class="sidebar-card horizon-box" aria-hidden="true"><svg class="horizon" viewBox="0 0 240 70" preserveAspectRatio="none" aria-hidden="true"><path fill="#82A9C6" d="M0 0h240v70H0z"/><path fill="#9DB4C2" d="M0 23h240v47H0z"/><path fill="#B1C5CB" d="M0 39h240v31H0z"/><path fill="#8F8AA0" d="m0 50 82-3 63 3 95-1v21H0z"/><path fill="#52688B" d="M0 56h240v14H0z"/><path fill="#1B2131" d="m0 60 69 1 57-3 49-4 65 1v15H0z"/><path fill="#8C2C29" d="M163 53v-9l9-6 9 6v9z"/><path fill="#CAB5AA" d="m171 38 9 5 17 1-10-6z"/><path fill="#313544" d="M180 44h16v10h-16z"/></svg>
+</div>
+
+  </dialog>
+  <dialog class="image-viewer" aria-label="View image">
+    <button type="button" aria-label="Close">×</button>
+    <figure><img alt=""><figcaption></figcaption></figure>
+  </dialog>
+  <footer class="foot"><span>Kevin Hu</span><span><a href="/archives/">Archives</a>
+    <a href="https://twitter.com/Oldgunix">@Oldgunix</a></span></footer>
+</div><script type="text/x-mathjax-config">
+    MathJax.Hub.Config({
+        tex2jax: {
+            inlineMath: [ ["$","$"], ["\\(","\\)"] ],
+            skipTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+            processEscapes: true
+        }
+    });
+    MathJax.Hub.Queue(function() {
+        var all = MathJax.Hub.getAllJax();
+        for (var i = 0; i < all.length; ++i)
+            all[i].SourceElement().parentNode.className += ' has-jax';
+    });
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+</body></html>
