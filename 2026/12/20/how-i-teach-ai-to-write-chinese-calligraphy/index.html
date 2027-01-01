@@ -22,7 +22,7 @@
 <meta property="og:image" content="https://blog.kevinhu.me/images/teaching-ai-chinese-calligraphy/wind-regression.png">
 <meta property="og:image" content="https://blog.kevinhu.me/images/teaching-ai-chinese-calligraphy/spring-couplets.gif">
 <meta property="article:published_time" content="2026-12-20T08:00:00.000Z">
-<meta property="article:modified_time" content="2027-01-01T06:35:13.919Z">
+<meta property="article:modified_time" content="2027-01-01T07:04:02.747Z">
 <meta property="article:author" content="Kevin Hu">
 <meta property="article:tag" content="AI">
 <meta property="article:tag" content="programming">
@@ -289,7 +289,7 @@ systemTheme.addEventListener('change', applyTheme);
     <time datetime="2026-12-20T08:00:00.000Z">Dec 20, 2026</time>
   </div>
   <h1 class="post-title">How I Teach AI to Write Chinese Calligraphy</h1>
-  <div class="excerpt post-body"><h2 id="From-An-Old-Hobby"><a href="#From-An-Old-Hobby" class="headerlink" title="From An Old Hobby"></a>From An Old Hobby</h2><p>I practiced Chinese calligraphy when I was very young and gave it up after a while. Still, it stuck with me every time I picked up a pen. It also taught me to appreciate the art. Earlier this year, when the whole internet was buzzing about what large language models could do, I decided to give them a calligraphy challenge and see just how “intelligent” they were.</p>
+  <div class="excerpt post-body"><h2 id="From-An-Old-Hobby"><a href="#From-An-Old-Hobby" class="headerlink" title="From An Old Hobby"></a>From An Old Hobby</h2><p>I practiced Chinese calligraphy when I was very young and gave it up after a while. Still, it stuck with me every time I picked up a pen. It also taught me to appreciate the art. Earlier this year, when the whole internet was buzzing about what large language models could do, I decided to give them a calligraphy challenge and see just how &quot;intelligent&quot; they were.</p>
 <p>The idea was simple. If I gave AI a piece of calligraphy, could it reproduce the shapes and write them in the right stroke order? The results quickly showed me where even the best models I tried struggled. The gap between what they could do and what I had in mind gave me something to work on.</p>
 <p>My original goal was to generate authentic-looking calligraphy animations. The video models I tried often revealed a whole character from the top down. Sometimes they showed the wrong characters altogether. When they tried to imitate brushwork, the individual strokes often came out wrong. I still ran into these problems after I narrowed the task to a single character.</p>
 <p>That gave me a place to start.</p>
@@ -307,7 +307,7 @@ systemTheme.addEventListener('change', applyTheme);
 <h2 id="Morphing-the-Shape"><a href="#Morphing-the-Shape" class="headerlink" title="Morphing the Shape"></a>Morphing the Shape</h2><p>Now that I had a reference character, its stroke order, and a working animation, how could I adapt it to different styles or fonts?</p>
 <p>I started with fonts because they already gave me the shapes I was aiming for. I just needed to adapt the writing to those shapes. My first idea was to take the reference strokes from Make Me a Hanzi, warp them to fit the target font, then replay them in the original order.</p>
 <p>But problems quickly emerged.</p>
-<p>Take a look at 目, the character for “eye.” There are two short horizontal strokes inside the box. Look at where they meet the left side.</p>
+<p>Take a look at 目, the character for &quot;eye.&quot; There are two short horizontal strokes inside the box. Look at where they meet the left side.</p>
 <p>When you write 目, the very first stroke is the vertical line on the left. By the time you lift your brush, how much of those two little horizontal lines should you be able to see?</p>
 <p>None.</p>
 <p>If you’re starting with a finished 目, though, all you see at each of those joints is one continuous patch of black ink. Here’s the kind of trouble I ran into when I tried to stretch the strokes from one font to fit another. Let the vertical stroke pick up a little ink from each of its neighbors, and the first thing the computer writes is a line with two little teeth sticking out of it.</p>
@@ -320,9 +320,9 @@ systemTheme.addEventListener('change', applyTheme);
 <p>The fitting score looked almost perfect, but the writing sequence still looked gnarly. The resulting stroke looked nothing like something I’d write with a brush, which defeated the whole purpose.</p>
 <p>I was pretty close to giving up again.</p>
 <h2 id="What-if-I-Shape-From-the-Bones"><a href="#What-if-I-Shape-From-the-Bones" class="headerlink" title="What if I Shape From the Bones?"></a>What if I Shape From the Bones?</h2><p>It occurred to me that I was spending an awful lot of effort trying to get the outside of a brushstroke right. What I really wanted to know was where the brush went.</p>
-<p>When I was learning calligraphy as a kid, we often talked about giving a character “bones.” Before the brush even touches the paper, you picture the structure of the character and where its strokes will go.</p>
+<p>When I was learning calligraphy as a kid, we often talked about giving a character &quot;bones.&quot; Before the brush even touches the paper, you picture the structure of the character and where its strokes will go.</p>
 <p>Just when I was stuck, I thought of trying something different. What if I started with the bones? I could figure out where they went, then use them to guide the brush. That would give me more control over each stroke’s shape and where to smooth it.</p>
-<p>I reused the morphing algorithm to align the reference strokes with the target font. From each warped stroke, I estimated a smooth centerline, or “bone,” and worked outward from it to estimate the stroke’s width. The resulting ribbons help decide which stroke should reveal each bit of the font’s ink. At a crossing, two strokes can share some of that ink.</p>
+<p>I reused the morphing algorithm to align the reference strokes with the target font. From each warped stroke, I estimated a smooth centerline, or &quot;bone,&quot; and worked outward from it to estimate the stroke’s width. The resulting ribbons help decide which stroke should reveal each bit of the font’s ink. At a crossing, two strokes can share some of that ink.</p>
 <p>To estimate the width of a horizontal stroke, the engine measures how far nearby pixels in that stroke’s warped layer lie from the bone, perpendicular to its direction. It sorts those distances and uses the 90th percentile as an estimate of the local <strong>half-width</strong>. A few stray pixels can lie much farther out without setting the width of the whole stroke. The engine then smooths the width estimates along the stroke. What started as an AI generation problem had become an image alignment and geometry problem.</p>
 <p>There’s a fair amount of computer vision code behind <a href="https://github.com/hxy9243/calligraphy/blob/ea6d497bc9534bb7f3e48f067d919c55731edbab/calligraphy/font_fitting.py">the version I ended up with</a>. The part that helped me understand how it works was imagining what happens at the center of 十, the character for ten.</p>
 <p><img src="/images/teaching-ai-chinese-calligraphy/bone-alignment.png" alt="The writing guide for 十 shows two separate strokes. The MasaFont target shows one merged silhouette. The fitted horizontal lies over the target, with dashes marking its old edge."></p>
@@ -330,7 +330,7 @@ systemTheme.addEventListener('change', applyTheme);
 <p><img src="/images/teaching-ai-chinese-calligraphy/bone-ribbon.png" alt="Dots mark the center of short sections along the warped horizontal stroke. The lower panel shows the smoothed centerline and the ribbon drawn around it."></p>
 <p><em>Each dot marks the center of one section of the fitted stroke. Smoothing those dots gives me the bone. Measuring sideways from it gives me the ribbon that guides where the ink goes.</em></p>
 <h2 id="Still-Not-Perfect"><a href="#Still-Not-Perfect" class="headerlink" title="Still Not Perfect"></a>Still Not Perfect</h2><p>Of all the versions I tried, this was the first one that came close to what I’d pictured. I liked watching it write.</p>
-<p>I still sometimes spot problems. One early example was 風, the character for “wind.”</p>
+<p>I still sometimes spot problems. One early example was 風, the character for &quot;wind.&quot;</p>
 <p>In that animation, the brush stopped laying down ink a quarter of the way through the second stroke. For the next half of the time allotted to that stroke, nothing happened. Pieces of the missing middle turned up later, as the computer wrote other strokes.</p>
 <p>The regression test checks a single spot in the glyph at pixel (249, 210). With only the second stroke drawn in full, that pixel had less than 10% opacity before the fix. The test requires more than 90% opacity after the fix.</p>
 <p><img src="/images/teaching-ai-chinese-calligraphy/wind-regression.png" alt="Before the fix, stroke two of 風 stalls between 25% and 75% and jumps to the foot, leaving a gap at the circled pixel. After the fix, it travels down the right edge and covers the pixel. The final glyphs match."></p>
@@ -341,7 +341,7 @@ systemTheme.addEventListener('change', applyTheme);
 <p>I built most of the website with just a few prompts, then made lots of small adjustments. Please try it out and let me know what you think!</p>
 <h2 id="Closing-Thoughts"><a href="#Closing-Thoughts" class="headerlink" title="Closing Thoughts"></a>Closing Thoughts</h2><p>This was my first step toward teaching AI to write calligraphy. And I think this is going to be what software development is going to be like in the future: AI is great at following instructions, finding patterns, and turning ideas into demos. We observe and provide feedback, and AI handles the underlying details and implementation.</p>
 <p>There’s still a lot of intuition in writing calligraphy that I find hard to capture in instructions. There’s still a long way to go before it can write as freely as a person. In more sophisticated calligraphy, the size and position of each character and the spaces between them all vary. Even within a single piece, the same character can be written in completely different ways. Those nuances are still beyond what my system can handle.</p>
-<p>Spotting those gaps is how we can keep improving what AI helps us build. I think of that ability as “taste.” It comes from repeated practice and can be hard to put into words or prompts. And this is where we can guide AI by closing these gaps.</p>
+<p>Spotting those gaps is how we can keep improving what AI helps us build. I think of that ability as &quot;taste.&quot; It comes from repeated practice and can be hard to put into words or prompts. And this is where we can guide AI by closing these gaps.</p>
 <p>It took many tries to get a result I liked. Along the way, AI taught me quite a few things about calligraphy, computer-generated graphics, web design, and how to research and evaluate ideas. It also helped me understand and appreciate the art.</p>
 <p>I have no doubt AI will broaden our horizons and help us notice problems we hadn’t thought to ask about.</p>
 <p><img src="/images/teaching-ai-chinese-calligraphy/spring-couplets.gif" alt="An animated spring-couplet design with calligraphy framing a red doorway."></p>
