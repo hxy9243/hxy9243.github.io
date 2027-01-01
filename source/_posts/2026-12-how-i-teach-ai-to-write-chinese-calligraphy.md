@@ -23,6 +23,8 @@ That gave me a place to start.
 
 I haven’t achieved my holy grail yet. I did build a website where you can type in a poem and watch it being written in different fonts. I built the project through more than 100 conversations with coding assistants in Codex and Google Antigravity, without writing a single line of code by hand.
 
+![An animated rendering of Spring Dawn in HanWang ShinSu, written in vertical columns from right to left.](/images/teaching-ai-chinese-calligraphy/hanwang-shinsu-calligraphy.gif)
+
 <!-- more -->
 
 ## Getting the strokes in order
