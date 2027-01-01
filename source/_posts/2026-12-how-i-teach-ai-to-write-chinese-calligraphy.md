@@ -17,8 +17,6 @@ The idea was simple. If I gave AI a piece of calligraphy, could it reproduce the
 
 My original goal was to generate authentic-looking calligraphy animations. The video models I tried often revealed a whole character from the top down. Sometimes they showed the wrong characters altogether. When they tried to imitate brushwork, the individual strokes often came out wrong. I still ran into these problems after I narrowed the task to a single character.
 
-![A frame from an early AI-generated calligraphy video showing a brush touching paper.](/images/teaching-ai-chinese-calligraphy/early-video-model.png)
-
 That gave me a place to start.
 
 I haven’t achieved my holy grail yet. I did build a website where you can type in a poem and watch it being written in different fonts. I built the project through more than 100 conversations with coding assistants in Codex and Google Antigravity, without writing a single line of code by hand.
@@ -26,6 +24,8 @@ I haven’t achieved my holy grail yet. I did build a website where you can type
 ![An animated rendering of Spring Dawn in HanWang ShinSu, written in vertical columns from right to left.](/images/teaching-ai-chinese-calligraphy/hanwang-shinsu-calligraphy.gif)
 
 <!-- more -->
+
+![A frame from an early AI-generated calligraphy video showing a brush touching paper.](/images/teaching-ai-chinese-calligraphy/early-video-model.png)
 
 ## Getting the strokes in order
 
